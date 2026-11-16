@@ -35331,7 +35331,7 @@ def demo_kompresi_wavelet(threshold=slider(0, 150, step_size=5, default=20, labe
                         <li>Sebaliknya, anggap ada basis ortonormal $B$ sehingga $A=[L]_B$ Hermitian, yaitu $A=A^\ast$. Untuk semua
                             $v,w\in V$ dengan koordinat $x,y$ kita hitung
                             $$\langle Lv, w\rangle = (Ax)^* y = x^* A^* y = x^* A y.$$
-                            Karena $A=A^*$ kita juga mempunyai
+                            Karena $A=A^{\dagger}$ kita juga mempunyai
                             $$\langle v, Lw\rangle = x^* (Ay).$$
                             Kedua ekspresi sama, sehingga $\langle Lv,w\rangle = \langle v,Lw\rangle$ untuk semua $v,w$. Itu
                             berarti $L=L^\dagger$, yaitu $L$ swa-adjoin.
@@ -43544,19 +43544,279 @@ pretty_print(html(r"Matriks $\bar{A} = Q^{-1}AQ = %s$"%latex(es)))
 <span class="example-arrow">▼</span>
 </div>
 <div class="example-box">
+
 <p align="justify">
-      Pertimbangkan matriks swadjoin berikut di $M_2(\mathbb{C})$:
+      Pertimbangkan matriks swadjoin (Hermitian) berikut di $M_2(\mathbb{C})$:
       $$
       A=\begin{bmatrix}1 & 1 - i\\1 + i & 2\end{bmatrix}.
       $$
-      Polinomial karakteristik dari $A$ adalah
-      $$(1 - t)(2 - t) - (1 - i)(1 + i) = t^2 - 3t = t(t - 3).$$
-      Karena nilai eigennya berbeda, $A$ similar dengan
-      $$\begin{bmatrix}0 & 0\\0 & 3\end{bmatrix}.$$
-      Untuk menemukan basis vektor eigen yang terkait bagi $\mathbb{C}^2$, kita mencari ruang nol (null space) dari 
-      $A$ dan dari $A - 3I_2$, masing-masing. Tanpa banyak kesulitan, kita peroleh bahwa $(-2,\,1 + i)$ membentang 
-      $\mathrm{Nul}\,A$ dan $(1,\,1 + i)$ membentang ruang eigen dengan nilai eigen $3$.
-    </p>
+      Kita akan menunjukkan bahwa matriks $A$ dapat didiagonalisasi secara uniter dan menentukan basis ortonormal yang terdiri atas vektor-vektor eigennya.
+</p>
+
+<p align="justify">
+      <b>Langkah 1. Memeriksa sifat swadjoin matriks.</b>
+      Suatu matriks kompleks dikatakan swadjoin apabila memenuhi $A^{\dagger}=A$, dengan $A^{\dagger}$ menyatakan transpos konjugat dari $A$. Untuk matriks di atas, diperoleh
+      $$
+      A^{\dagger}=
+      \begin{bmatrix}
+      1 & \overline{1+i}\\
+      \overline{1-i} & 2
+      \end{bmatrix}
+      =
+      \begin{bmatrix}
+      1 & 1-i\\
+      1+i & 2
+      \end{bmatrix}=A.
+      $$
+      Jadi, $A$ merupakan matriks swadjoin.
+</p>
+
+<p align="justify">
+      <b>Langkah 2. Menentukan polinomial karakteristik.</b>
+      Nilai-nilai eigen matriks $A$ diperoleh dengan menyelesaikan persamaan karakteristik
+      $$
+      \det(A-tI_2)=0.
+      $$
+      Pertama, kita hitung
+      $$
+      \begin{aligned}
+      A-tI_2
+      &=
+      \begin{bmatrix}
+      1-t & 1-i\\
+      1+i & 2-t
+      \end{bmatrix}.
+      \end{aligned}
+      $$
+      Dengan menggunakan rumus determinan matriks berukuran $2\times 2$, diperoleh
+      $$
+      \begin{aligned}
+      \det(A-tI_2)
+      &=(1-t)(2-t)-(1-i)(1+i)\\
+      &=(1-t)(2-t)-(1-i^2)\\
+      &=(1-t)(2-t)-2\\
+      &=2-3t+t^2-2\\
+      &=t^2-3t\\
+      &=t(t-3).
+      \end{aligned}
+      $$
+      Dengan demikian, polinomial karakteristiknya adalah
+      $$
+      p_A(t)=t(t-3).
+      $$
+</p>
+
+<p align="justify">
+      <b>Langkah 3. Menentukan nilai-nilai eigen.</b>
+      Nilai eigen diperoleh dari persamaan
+      $$
+      p_A(t)=t(t-3)=0.
+      $$
+      Oleh karena itu, terdapat dua nilai eigen berbeda, yaitu
+      $$
+      \boxed{\lambda_1=0,\qquad \lambda_2=3.}
+      $$
+      Karena kedua nilai eigen tersebut berbeda, masing-masing mempunyai vektor eigen yang saling bebas linear. Dengan demikian, matriks $A$ dapat didiagonalisasi.
+</p>
+
+<p align="justify">
+      <b>Langkah 4. Menentukan ruang eigen untuk $\lambda_1=0$.</b>
+      Ruang eigen yang bersesuaian dengan nilai eigen $\lambda_1=0$ adalah
+      $$
+      E_0=\operatorname{Nul}(A).
+      $$
+      Kita mencari semua vektor taknol
+      $\mathbf{x}=\begin{bmatrix}x\\y\end{bmatrix}$
+      yang memenuhi $A\mathbf{x}=\mathbf{0}$. Artinya,
+      $$
+      \begin{bmatrix}
+      1&1-i\\
+      1+i&2
+      \end{bmatrix}
+      \begin{bmatrix}x\\y\end{bmatrix}
+      =
+      \begin{bmatrix}0\\0\end{bmatrix}.
+      $$
+      Sistem persamaan linear yang diperoleh adalah
+      $$
+      \begin{cases}
+      x+(1-i)y=0,\\
+      (1+i)x+2y=0.
+      \end{cases}
+      $$
+      Dari persamaan pertama diperoleh
+      $$
+      x=-(1-i)y.
+      $$
+      Dengan mengambil $y=1+i$, kita mendapatkan
+      $$
+      \begin{aligned}
+      x&=-(1-i)(1+i)\\
+       &=-2.
+      \end{aligned}
+      $$
+      Jadi, salah satu vektor eigen yang bersesuaian dengan $\lambda_1=0$ adalah
+      $$
+      \mathbf{v}_1=
+      \begin{bmatrix}-2\\1+i\end{bmatrix}.
+      $$
+      Dengan demikian,
+      $$
+      \boxed{
+      E_0=\operatorname{span}
+      \left\{
+      \begin{bmatrix}-2\\1+i\end{bmatrix}
+      \right\}.
+      }
+      $$
+</p>
+
+<p align="justify">
+      <b>Langkah 5. Menentukan ruang eigen untuk $\lambda_2=3$.</b>
+      Selanjutnya, ruang eigen yang bersesuaian dengan $\lambda_2=3$ adalah
+      $$
+      E_3=\operatorname{Nul}(A-3I_2).
+      $$
+      Kita hitung terlebih dahulu
+      $$
+      A-3I_2=
+      \begin{bmatrix}
+      -2&1-i\\
+      1+i&-1
+      \end{bmatrix}.
+      $$
+      Dengan demikian, persamaan
+      $(A-3I_2)\mathbf{x}=\mathbf{0}$
+      memberikan sistem
+      $$
+      \begin{cases}
+      -2x+(1-i)y=0,\\
+      (1+i)x-y=0.
+      \end{cases}
+      $$
+      Dari persamaan kedua diperoleh
+      $$
+      y=(1+i)x.
+      $$
+      Dengan mengambil $x=1$, kita memperoleh
+      $$
+      y=1+i.
+      $$
+      Jadi, salah satu vektor eigen yang bersesuaian dengan $\lambda_2=3$ adalah
+      $$
+      \mathbf{v}_2=
+      \begin{bmatrix}1\\1+i\end{bmatrix}.
+      $$
+      Dengan demikian,
+      $$
+      \boxed{
+      E_3=\operatorname{span}
+      \left\{
+      \begin{bmatrix}1\\1+i\end{bmatrix}
+      \right\}.
+      }
+      $$
+</p>
+
+<p align="justify">
+      <b>Langkah 6. Memeriksa ortogonalitas vektor-vektor eigen.</b>
+      Karena $A$ merupakan matriks swadjoin dan kedua nilai eigennya berbeda, teorema matriks swadjoin menjamin bahwa vektor-vektor eigen yang bersesuaian dengan nilai eigen berbeda saling ortogonal.
+      Kita dapat memeriksanya secara langsung menggunakan hasil kali dalam standar pada $\mathbb{C}^2$:
+      $$
+      \begin{aligned}
+      \langle\mathbf{v}_1,\mathbf{v}_2\rangle
+      &=\overline{(-2)}(1)+
+      \overline{(1+i)}(1+i)\\
+      &=-2+(1-i)(1+i)\\
+      &=-2+2\\
+      &=0.
+      \end{aligned}
+      $$
+      Jadi, kedua vektor eigen tersebut saling ortogonal.
+</p>
+
+<p align="justify">
+      <b>Langkah 7. Membentuk basis ortonormal dan matriks diagonal.</b>
+      Agar diperoleh basis ortonormal, kita normalkan kedua vektor eigen tersebut. Norma vektor pertama adalah
+      $$
+      \begin{aligned}
+      \|\mathbf{v}_1\|
+      &=\sqrt{|-2|^2+|1+i|^2}\\
+      &=\sqrt{4+2}\\
+      &=\sqrt{6}.
+      \end{aligned}
+      $$
+      Demikian pula,
+      $$
+      \|\mathbf{v}_2\|
+      =\sqrt{|1|^2+|1+i|^2}
+      =\sqrt{3}.
+      $$
+      Oleh karena itu, diperoleh vektor-vektor ortonormal
+      $$
+      \mathbf{u}_1=
+      \frac{1}{\sqrt{6}}
+      \begin{bmatrix}-2\\1+i\end{bmatrix},
+      \qquad
+      \mathbf{u}_2=
+      \frac{1}{\sqrt{3}}
+      \begin{bmatrix}1\\1+i\end{bmatrix}.
+      $$
+      Selanjutnya, bentuk matriks $U$ dengan menjadikan kedua vektor tersebut sebagai kolom:
+      $$
+      U=
+      \begin{bmatrix}
+      -\dfrac{2}{\sqrt{6}}&
+      \dfrac{1}{\sqrt{3}}\\[6pt]
+      \dfrac{1+i}{\sqrt{6}}&
+      \dfrac{1+i}{\sqrt{3}}
+      \end{bmatrix}.
+      $$
+      Karena kolom-kolom $U$ membentuk basis ortonormal, berlaku
+      $$
+      U^{\dagger}U=UU^{\dagger}=I_2.
+      $$
+      Dengan demikian, $U$ merupakan matriks uniter. Jika
+      $$
+      D=
+      \begin{bmatrix}
+      0&0\\
+      0&3
+      \end{bmatrix},
+      $$
+      maka berdasarkan hubungan $A\mathbf{u}_1=0\mathbf{u}_1$ dan
+      $A\mathbf{u}_2=3\mathbf{u}_2$, diperoleh
+      $$
+      AU=UD.
+      $$
+      Karena $U$ uniter, persamaan tersebut ekuivalen dengan
+      $$
+      \boxed{U^{\dagger}AU=D.}
+      $$
+      Jadi, matriks $A$ tidak hanya similar dengan matriks diagonal $D$, tetapi juga similar secara uniter dengannya.
+</p>
+
+<p align="justify">
+      <b>Kesimpulan.</b>
+      Matriks swadjoin
+      $$
+      A=\begin{bmatrix}1&1-i\\1+i&2\end{bmatrix}
+      $$
+      mempunyai dua nilai eigen berbeda, yaitu $0$ dan $3$, dengan ruang-ruang eigen
+      $$
+      E_0=\operatorname{span}
+      \left\{
+      \begin{bmatrix}-2\\1+i\end{bmatrix}
+      \right\},
+      \qquad
+      E_3=\operatorname{span}
+      \left\{
+      \begin{bmatrix}1\\1+i\end{bmatrix}
+      \right\}.
+      $$
+      Kedua ruang eigen tersebut saling ortogonal dan menghasilkan basis ortonormal bagi $\mathbb{C}^2$ setelah normalisasi. Hal ini memperlihatkan secara konkret teorema spektral untuk matriks swadjoin: setiap matriks kompleks swadjoin dapat didiagonalisasi secara uniter.
+</p>
+
 </div>
 </div>
 
@@ -43928,78 +44188,626 @@ pretty_print(html(r"Matriks $\bar{A} = Q^{-1}AQ = %s$"%latex(es)))
 <span class="example-arrow">▼</span>
 </div>
 <div class="example-box">
+
 <p align="justify">
-  Misalkan
+  Misalkan diberikan matriks kompleks
   $$
   A=\begin{pmatrix}
   2 & i\\
   -i & 3
   \end{pmatrix}\in M_2(\mathbb C).
   $$
-  Periksa dulu: 
-  $$
-  A^\dagger=\begin{pmatrix}2 & i\\ -i & 3\end{pmatrix}=A.$$ 
-  Jadi $A$ <b>swadjoin</b>.
+  Kita akan menunjukkan bahwa matriks $A$ merupakan matriks swadjoin dan dapat didiagonalisasi secara uniter. Selanjutnya, kita akan menentukan dekomposisi spektralnya serta memeriksa sifat-sifat proyektor ortogonal yang bersesuaian dengan nilai-nilai eigennya.
 </p>
 
-<h3><b> 1. Cari nilai eigen</b></h3>
 <p align="justify">
-  Hitung polinomial karakteristik:
+  <b>Langkah 1. Memeriksa sifat swadjoin matriks.</b>
+  Suatu matriks kompleks dikatakan swadjoin (Hermitian) apabila memenuhi
+  $$
+  A^\dagger=A,
+  $$
+  dengan $A^\dagger$ menyatakan transpos konjugat dari $A$. Berdasarkan definisi tersebut, diperoleh
+  $$
   \begin{aligned}
-  \det(A-\lambda I) &=
-  \begin{vmatrix}
-  2-\lambda & i\\
-  -i & 3-\lambda
-  \end{vmatrix}\\
-  &= (2-\lambda)(3-\lambda)-1\\
-  &= (\lambda^2-5\lambda+6)-1\\
+  A^\dagger
+  &=
+  \begin{pmatrix}
+  \overline{2}&\overline{-i}\\
+  \overline{i}&\overline{3}
+  \end{pmatrix}\\[4pt]
+  &=
+  \begin{pmatrix}
+  2&i\\
+  -i&3
+  \end{pmatrix}\\
+  &=A.
+  \end{aligned}
+  $$
+  Jadi, $A$ merupakan matriks swadjoin. Berdasarkan teorema spektral, setiap matriks kompleks swadjoin dapat didiagonalisasi secara uniter. Secara khusus, seluruh nilai eigennya real dan vektor-vektor eigen yang bersesuaian dengan nilai eigen berbeda saling ortogonal.
+</p>
+
+<h3><b>1. Menentukan nilai eigen</b></h3>
+
+<p align="justify">
+  Nilai-nilai eigen matriks $A$ diperoleh dengan menyelesaikan persamaan karakteristik
+  $$
+  \det(A-\lambda I_2)=0.
+  $$
+  Pertama, kita hitung
+  $$
+  A-\lambda I_2=
+  \begin{pmatrix}
+  2-\lambda&i\\
+  -i&3-\lambda
+  \end{pmatrix}.
+  $$
+  Dengan menggunakan rumus determinan matriks berukuran $2\times 2$, diperoleh
+  $$
+  \begin{aligned}
+  \det(A-\lambda I_2)
+  &=(2-\lambda)(3-\lambda)-i(-i)\\
+  &=(2-\lambda)(3-\lambda)-1\\
+  &=6-5\lambda+\lambda^2-1\\
   &=\lambda^2-5\lambda+5.
   \end{aligned}
-  Akar-akar:
   $$
-  \lambda = \frac{5\pm\sqrt{25-20}}{2}
-  =\frac{5\pm\sqrt5}{2}.
+  Dengan demikian, polinomial karakteristik matriks $A$ adalah
   $$
-  Keduanya real (seperti dijamin teorema spektral).
+  p_A(\lambda)=\lambda^2-5\lambda+5.
+  $$
+  Selanjutnya, dengan menggunakan rumus kuadrat, diperoleh
+  $$
+  \begin{aligned}
+  \lambda
+  &=\frac{5\pm\sqrt{(-5)^2-4(1)(5)}}{2}\\
+  &=\frac{5\pm\sqrt{25-20}}{2}\\
+  &=\frac{5\pm\sqrt{5}}{2}.
+  \end{aligned}
+  $$
+  Jadi, terdapat dua nilai eigen berbeda, yaitu
+  $$
+  \boxed{
+  \lambda_1=\frac{5+\sqrt5}{2},
+  \qquad
+  \lambda_2=\frac{5-\sqrt5}{2}.
+  }
+  $$
+  Kedua nilai eigen tersebut merupakan bilangan real, sesuai dengan sifat spektral matriks swadjoin. Selain itu, karena $\lambda_1\neq\lambda_2$, kedua ruang eigen yang bersesuaian akan saling ortogonal.
 </p>
 
-<h3><b> 2. Cari vektor eigen </b></h3>
+<h3><b>2. Menentukan vektor-vektor eigen</b></h3>
+
 <p align="justify">
-Untuk $\lambda_1=\tfrac{5+\sqrt5}{2}$, selesaikan $(A-\lambda_1 I)x=0$.
-Misal ambil variabel bebas $x_1=1$, lalu $x_2$ diperoleh dari
-$$
-(2-\lambda_1)x_1 + i x_2 = 0
-;\Rightarrow;
-x_2 = i(\lambda_1-2).
-$$
-Normalisasi vektor ini menjadi panjang 1.
-Lakukan hal sama untuk $\lambda_2=\tfrac{5-\sqrt5}{2}$.
-
-<h3><b> 3. Bentuk matriks unitary $P$</b></h3>
-
-Susun vektor-vektor eigen ter-normalisasi sebagai kolom:
-$$
-P = \big[\hat{v}_1\,\,\hat{v}_2\big].
-$$
-Karena vektor-vektor ini ortonormal, $P^\dagger P = I$.
+  Selanjutnya, kita menentukan vektor eigen yang bersesuaian dengan masing-masing nilai eigen dengan menyelesaikan
+  $$
+  (A-\lambda I_2)\mathbf{x}=\mathbf{0},
+  $$
+  dengan
+  $$
+  \mathbf{x}=
+  \begin{pmatrix}x_1\\x_2\end{pmatrix}.
+  $$
+  Persamaan tersebut menghasilkan sistem
+  $$
+  \begin{cases}
+  (2-\lambda)x_1+ix_2=0,\\
+  -ix_1+(3-\lambda)x_2=0.
+  \end{cases}
+  $$
 </p>
-<h3><b> 4. Diagonalisasi </b></h3>
+
 <p align="justify">
-Akhirnya
-$$
-P^\dagger A P =
-\operatorname{diag}\!\left(
-\tfrac{5+\sqrt5}{2},
-\tfrac{5-\sqrt5}{2}
-\right).
-$$
-Ini persis <b>dekomposisi spektral</b>
-$$
-A = \lambda_1 P_1 + \lambda_2 P_2,
-$$
-dengan proyektor ortogonal $P_k = \hat{v}_k \hat{v}_k^\dagger$.
-Setiap $P_k$ memenuhi $P_k^2=P_k$ dan $P_1+P_2=I$.
+  <b>a. Vektor eigen untuk $\lambda_1=\dfrac{5+\sqrt5}{2}$.</b>
+  Dengan mensubstitusikan $\lambda_1$ ke dalam sistem persamaan, diperoleh
+  $$
+  \begin{cases}
+  \dfrac{-1-\sqrt5}{2}x_1+ix_2=0,\\[5pt]
+  -ix_1+\dfrac{1-\sqrt5}{2}x_2=0.
+  \end{cases}
+  $$
+  Dari persamaan pertama,
+  $$
+  \begin{aligned}
+  ix_2&=\frac{1+\sqrt5}{2}x_1,\\
+  x_2&=\frac{1+\sqrt5}{2i}x_1\\
+  &=-i\frac{1+\sqrt5}{2}x_1.
+  \end{aligned}
+  $$
+  Dengan mengambil $x_1=1$, kita memperoleh
+  $$
+  x_2=-i\frac{1+\sqrt5}{2}.
+  $$
+  Jadi, salah satu vektor eigen yang bersesuaian dengan $\lambda_1$ adalah
+  $$
+  \boxed{
+  \mathbf{v}_1=
+  \begin{pmatrix}
+  1\\[3pt]
+  -i\dfrac{1+\sqrt5}{2}
+  \end{pmatrix}.
+  }
+  $$
+  Dengan demikian, ruang eigennya adalah
+  $$
+  E_{\lambda_1}
+  =
+  \operatorname{span}
+  \left\{
+  \begin{pmatrix}
+  1\\[3pt]
+  -i\dfrac{1+\sqrt5}{2}
+  \end{pmatrix}
+  \right\}.
+  $$
 </p>
+
+<p align="justify">
+  <b>b. Vektor eigen untuk $\lambda_2=\dfrac{5-\sqrt5}{2}$.</b>
+  Dengan cara yang sama, substitusi $\lambda_2$ ke dalam sistem persamaan menghasilkan
+  $$
+  \begin{cases}
+  \dfrac{\sqrt5-1}{2}x_1+ix_2=0,\\[5pt]
+  -ix_1+\dfrac{\sqrt5-1}{2}x_2=0.
+  \end{cases}
+  $$
+  Dari persamaan pertama diperoleh
+  $$
+  \begin{aligned}
+  ix_2&=-\frac{\sqrt5-1}{2}x_1,\\
+  x_2&=i\frac{\sqrt5-1}{2}x_1.
+  \end{aligned}
+  $$
+  Dengan mengambil $x_1=1$, diperoleh
+  $$
+  x_2=i\frac{\sqrt5-1}{2}.
+  $$
+  Jadi, salah satu vektor eigen yang bersesuaian dengan $\lambda_2$ adalah
+  $$
+  \boxed{
+  \mathbf{v}_2=
+  \begin{pmatrix}
+  1\\[3pt]
+  i\dfrac{\sqrt5-1}{2}
+  \end{pmatrix}.
+  }
+  $$
+  Dengan demikian,
+  $$
+  E_{\lambda_2}
+  =
+  \operatorname{span}
+  \left\{
+  \begin{pmatrix}
+  1\\[3pt]
+  i\dfrac{\sqrt5-1}{2}
+  \end{pmatrix}
+  \right\}.
+  $$
+</p>
+
+<h3><b>3. Memeriksa ortogonalitas dan membentuk basis ortonormal</b></h3>
+
+<p align="justify">
+  Sebelum membentuk matriks uniter, kita periksa terlebih dahulu ortogonalitas kedua vektor eigen. Pada ruang $\mathbb C^2$, hasil kali dalam standar didefinisikan oleh
+  $$
+  \langle\mathbf{x},\mathbf{y}\rangle
+  =\mathbf{x}^{\dagger}\mathbf{y}.
+  $$
+  Oleh karena itu,
+  $$
+  \begin{aligned}
+  \langle\mathbf{v}_1,\mathbf{v}_2\rangle
+  &=
+  1+
+  \overline{\left(-i\frac{1+\sqrt5}{2}\right)}
+  \left(i\frac{\sqrt5-1}{2}\right)\\[5pt]
+  &=1-
+  \frac{(1+\sqrt5)(\sqrt5-1)}{4}\\[5pt]
+  &=1-\frac{5-1}{4}\\
+  &=1-1\\
+  &=0.
+  \end{aligned}
+  $$
+  Jadi, kedua vektor eigen tersebut saling ortogonal. Hasil ini juga sesuai dengan teorema bahwa vektor-vektor eigen dari matriks swadjoin yang bersesuaian dengan nilai eigen berbeda saling ortogonal.
+</p>
+
+<p align="justify">
+  Selanjutnya, kita normalkan kedua vektor eigen agar diperoleh basis ortonormal.
+  Norma vektor pertama adalah
+  $$
+  \begin{aligned}
+  \|\mathbf{v}_1\|^2
+  &=\mathbf{v}_1^\dagger\mathbf{v}_1\\
+  &=1+\left|\frac{1+\sqrt5}{2}\right|^2\\
+  &=1+\frac{(1+\sqrt5)^2}{4}\\
+  &=1+\frac{6+2\sqrt5}{4}\\
+  &=\frac{5+\sqrt5}{2}.
+  \end{aligned}
+  $$
+  Dengan demikian,
+  $$
+  \|\mathbf{v}_1\|
+  =\sqrt{\frac{5+\sqrt5}{2}}.
+  $$
+  Demikian pula, untuk vektor kedua diperoleh
+  $$
+  \begin{aligned}
+  \|\mathbf{v}_2\|^2
+  &=1+\left|\frac{\sqrt5-1}{2}\right|^2\\
+  &=1+\frac{(\sqrt5-1)^2}{4}\\
+  &=1+\frac{6-2\sqrt5}{4}\\
+  &=\frac{5-\sqrt5}{2}.
+  \end{aligned}
+  $$
+  Jadi,
+  $$
+  \|\mathbf{v}_2\|
+  =\sqrt{\frac{5-\sqrt5}{2}}.
+  $$
+</p>
+
+<p align="justify">
+  Setelah dinormalisasi, diperoleh dua vektor ortonormal
+  $$
+  \boxed{
+  \mathbf{u}_1=
+  \frac{1}{\sqrt{\dfrac{5+\sqrt5}{2}}}
+  \begin{pmatrix}
+  1\\[3pt]
+  -i\dfrac{1+\sqrt5}{2}
+  \end{pmatrix}
+  }
+  $$
+  dan
+  $$
+  \boxed{
+  \mathbf{u}_2=
+  \frac{1}{\sqrt{\dfrac{5-\sqrt5}{2}}}
+  \begin{pmatrix}
+  1\\[3pt]
+  i\dfrac{\sqrt5-1}{2}
+  \end{pmatrix}.
+  }
+  $$
+  Dengan demikian, $\{\mathbf{u}_1,\mathbf{u}_2\}$ merupakan basis ortonormal bagi $\mathbb C^2$.
+</p>
+
+<h3><b>4. Membentuk matriks uniter dan melakukan diagonalisasi</b></h3>
+
+<p align="justify">
+  Selanjutnya, kita bentuk matriks $P$ dengan menempatkan kedua vektor eigen yang telah dinormalisasi sebagai kolom-kolomnya:
+  $$
+  P=
+  \begin{bmatrix}
+  \vert&\vert\\
+  \mathbf{u}_1&\mathbf{u}_2\\
+  \vert&\vert
+  \end{bmatrix}.
+  $$
+  Secara eksplisit,
+  $$
+  P=
+  \begin{bmatrix}
+  \dfrac{1}{\sqrt{\dfrac{5+\sqrt5}{2}}}
+  &
+  \dfrac{1}{\sqrt{\dfrac{5-\sqrt5}{2}}}
+  \\[12pt]
+  \dfrac{-i(1+\sqrt5)}{2\sqrt{\dfrac{5+\sqrt5}{2}}}
+  &
+  \dfrac{i(\sqrt5-1)}{2\sqrt{\dfrac{5-\sqrt5}{2}}}
+  \end{bmatrix}.
+  $$
+  Karena kolom-kolom $P$ membentuk basis ortonormal, berlaku
+  $$
+  P^\dagger P=PP^\dagger=I_2.
+  $$
+  Jadi, $P$ merupakan matriks uniter.
+</p>
+
+<p align="justify">
+  Selanjutnya, berdasarkan definisi vektor-vektor eigen, berlaku
+  $$
+  A\mathbf{u}_1=\lambda_1\mathbf{u}_1,
+  \qquad
+  A\mathbf{u}_2=\lambda_2\mathbf{u}_2.
+  $$
+  Jika kedua persamaan tersebut digabungkan dalam bentuk matriks, diperoleh
+  $$
+  AP=
+  P\begin{bmatrix}
+  \lambda_1&0\\
+  0&\lambda_2
+  \end{bmatrix}.
+  $$
+  Dengan mendefinisikan
+  $$
+  D=
+  \begin{bmatrix}
+  \dfrac{5+\sqrt5}{2}&0\\[5pt]
+  0&\dfrac{5-\sqrt5}{2}
+  \end{bmatrix},
+  $$
+  kita mendapatkan
+  $$
+  AP=PD.
+  $$
+  Karena $P$ merupakan matriks uniter, maka $P^{-1}=P^\dagger$. Dengan mengalikan kedua ruas persamaan dari sebelah kiri dengan $P^\dagger$, diperoleh
+  $$
+  \boxed{
+  P^\dagger AP=
+  \begin{bmatrix}
+  \dfrac{5+\sqrt5}{2}&0\\[5pt]
+  0&\dfrac{5-\sqrt5}{2}
+  \end{bmatrix}.
+  }
+  $$
+  Jadi, matriks $A$ dapat didiagonalisasi secara uniter.
+</p>
+
+<h3><b>5. Menentukan dekomposisi spektral</b></h3>
+
+<p align="justify">
+  Berdasarkan diagonalisasi uniter yang telah diperoleh, matriks $A$ dapat dinyatakan dalam bentuk
+  $$
+  A=PDP^\dagger.
+  $$
+  Dengan menuliskan $D$ sebagai
+  $$
+  D=
+  \begin{bmatrix}
+  \lambda_1&0\\
+  0&\lambda_2
+  \end{bmatrix},
+  $$
+  maka
+  $$
+  \begin{aligned}
+  A
+  &=P
+  \begin{bmatrix}
+  \lambda_1&0\\
+  0&\lambda_2
+  \end{bmatrix}
+  P^\dagger\\
+  &=\lambda_1\mathbf{u}_1\mathbf{u}_1^\dagger
+  +\lambda_2\mathbf{u}_2\mathbf{u}_2^\dagger.
+  \end{aligned}
+  $$
+  Dengan mendefinisikan proyektor ortogonal
+  $$
+  P_1=\mathbf{u}_1\mathbf{u}_1^\dagger,
+  \qquad
+  P_2=\mathbf{u}_2\mathbf{u}_2^\dagger,
+  $$
+  diperoleh dekomposisi spektral
+  $$
+  \boxed{
+  A=\lambda_1P_1+\lambda_2P_2.
+  }
+  $$
+</p>
+
+<p align="justify">
+  <b>a. Menentukan proyektor ortogonal $P_1$.</b>
+  Berdasarkan definisinya,
+  $$
+  P_1=\mathbf{u}_1\mathbf{u}_1^\dagger.
+  $$
+  Dengan menggunakan bentuk vektor eigen yang telah dinormalisasi, diperoleh
+  $$
+  \begin{aligned}
+  P_1
+  &=
+  \frac{1}{\dfrac{5+\sqrt5}{2}}
+  \begin{bmatrix}
+  1\\[3pt]
+  -i\dfrac{1+\sqrt5}{2}
+  \end{bmatrix}
+  \begin{bmatrix}
+  1&i\dfrac{1+\sqrt5}{2}
+  \end{bmatrix}\\[8pt]
+  &=
+  \frac{1}{5+\sqrt5}
+  \begin{bmatrix}
+  2& i(1+\sqrt5)\\
+  -i(1+\sqrt5)&(1+\sqrt5)^2/2
+  \end{bmatrix}\\[8pt]
+  &=
+  \boxed{
+  \frac{1}{2\sqrt5}
+  \begin{bmatrix}
+  \sqrt5-1&2i\\
+  -2i&\sqrt5+1
+  \end{bmatrix}.
+  }
+  \end{aligned}
+  $$
+</p>
+
+<p align="justify">
+  <b>b. Menentukan proyektor ortogonal $P_2$.</b>
+  Dengan cara yang sama,
+  $$
+  P_2=\mathbf{u}_2\mathbf{u}_2^\dagger.
+  $$
+  Perhitungannya menghasilkan
+  $$
+  \boxed{
+  P_2=
+  \frac{1}{2\sqrt5}
+  \begin{bmatrix}
+  \sqrt5+1&-2i\\
+  2i&\sqrt5-1
+  \end{bmatrix}.
+  }
+  $$
+  Perhatikan bahwa kedua proyektor tersebut memenuhi
+  $$
+  P_1+P_2=I_2.
+  $$
+  Dengan demikian, dekomposisi spektral matriks $A$ secara eksplisit adalah
+  $$
+  \boxed{
+  A=
+  \frac{5+\sqrt5}{2}P_1+
+  \frac{5-\sqrt5}{2}P_2.
+  }
+  $$
+</p>
+
+<h3><b>6. Memeriksa sifat-sifat proyektor ortogonal</b></h3>
+
+<p align="justify">
+  Selanjutnya, kita periksa beberapa sifat penting yang harus dipenuhi oleh proyektor ortogonal.
+</p>
+
+<p align="justify">
+  <b>a. Sifat idempoten.</b>
+  Suatu proyektor memenuhi $P_k^2=P_k$. Untuk $P_1$ dan $P_2$, diperoleh
+  $$
+  \begin{aligned}
+  P_1^2
+  &=(\mathbf{u}_1\mathbf{u}_1^\dagger)
+    (\mathbf{u}_1\mathbf{u}_1^\dagger)\\
+  &=\mathbf{u}_1
+    (\mathbf{u}_1^\dagger\mathbf{u}_1)
+    \mathbf{u}_1^\dagger\\
+  &=\mathbf{u}_1(1)\mathbf{u}_1^\dagger\\
+  &=P_1.
+  \end{aligned}
+  $$
+  Demikian pula,
+  $$
+  P_2^2=P_2.
+  $$
+  Jadi, kedua proyektor bersifat idempoten.
+</p>
+
+<p align="justify">
+  <b>b. Sifat swadjoin.</b>
+  Untuk setiap proyektor ortogonal berlaku $P_k^\dagger=P_k$. Hal ini dapat diperiksa sebagai berikut:
+  $$
+  \begin{aligned}
+  P_k^\dagger
+  &=(\mathbf{u}_k\mathbf{u}_k^\dagger)^\dagger\\
+  &=(\mathbf{u}_k^\dagger)^\dagger
+    \mathbf{u}_k^\dagger\\
+  &=\mathbf{u}_k\mathbf{u}_k^\dagger\\
+  &=P_k.
+  \end{aligned}
+  $$
+  Jadi, kedua proyektor merupakan matriks swadjoin.
+</p>
+
+<p align="justify">
+  <b>c. Sifat saling ortogonal.</b>
+  Karena $\mathbf{u}_1$ dan $\mathbf{u}_2$ saling ortogonal, berlaku
+  $$
+  \begin{aligned}
+  P_1P_2
+  &=(\mathbf{u}_1\mathbf{u}_1^\dagger)
+    (\mathbf{u}_2\mathbf{u}_2^\dagger)\\
+  &=\mathbf{u}_1
+    (\mathbf{u}_1^\dagger\mathbf{u}_2)
+    \mathbf{u}_2^\dagger\\
+  &=\mathbf{u}_1(0)\mathbf{u}_2^\dagger\\
+  &=0.
+  \end{aligned}
+  $$
+  Dengan cara yang sama diperoleh
+  $$
+  P_2P_1=0.
+  $$
+  Jadi, kedua proyektor saling ortogonal.
+</p>
+
+<p align="justify">
+  <b>d. Jumlah proyektor.</b>
+  Karena $\{\mathbf{u}_1,\mathbf{u}_2\}$ merupakan basis ortonormal bagi $\mathbb C^2$, berlaku relasi kelengkapan
+  $$
+  \boxed{P_1+P_2=I_2.}
+  $$
+  Artinya, setiap vektor di $\mathbb C^2$ dapat dinyatakan sebagai jumlah proyeksi ortogonalnya pada kedua ruang eigen.
+</p>
+
+<p align="justify">
+  <b>e. Memeriksa hubungan antara matriks dan proyektornya.</b>
+  Dari dekomposisi spektral diperoleh
+  $$
+  A=\lambda_1P_1+\lambda_2P_2.
+  $$
+  Dengan memasukkan bentuk eksplisit kedua proyektor, kita memperoleh
+  $$
+  \begin{aligned}
+  A
+  &=
+  \frac{5+\sqrt5}{2}
+  \frac{1}{2\sqrt5}
+  \begin{bmatrix}
+  \sqrt5-1&2i\\
+  -2i&\sqrt5+1
+  \end{bmatrix}\\
+  &\quad+
+  \frac{5-\sqrt5}{2}
+  \frac{1}{2\sqrt5}
+  \begin{bmatrix}
+  \sqrt5+1&-2i\\
+  2i&\sqrt5-1
+  \end{bmatrix}\\[5pt]
+  &=
+  \begin{bmatrix}
+  2&i\\
+  -i&3
+  \end{bmatrix}.
+  \end{aligned}
+  $$
+  Hasil ini mengonfirmasi bahwa dekomposisi spektral yang diperoleh benar-benar menghasilkan matriks semula.
+</p>
+
+<p align="justify">
+  <b>Kesimpulan.</b>
+  Matriks kompleks
+  $$
+  A=
+  \begin{pmatrix}
+  2&i\\
+  -i&3
+  \end{pmatrix}
+  $$
+  merupakan matriks swadjoin dan mempunyai dua nilai eigen berbeda, yaitu
+  $$
+  \lambda_1=\frac{5+\sqrt5}{2},
+  \qquad
+  \lambda_2=\frac{5-\sqrt5}{2}.
+  $$
+  Kedua nilai eigen tersebut mempunyai vektor-vektor eigen yang saling ortogonal. Setelah dinormalisasi, kedua vektor eigen membentuk basis ortonormal bagi $\mathbb C^2$. Dengan demikian, terdapat matriks uniter $P$ sehingga
+  $$
+  \boxed{
+  P^\dagger AP=
+  \begin{pmatrix}
+  \lambda_1&0\\
+  0&\lambda_2
+  \end{pmatrix}.
+  }
+  $$
+  Selain itu, matriks $A$ mempunyai dekomposisi spektral
+  $$
+  \boxed{
+  A=\lambda_1P_1+\lambda_2P_2,
+  }
+  $$
+  dengan proyektor ortogonal $P_1$ dan $P_2$ yang memenuhi
+  $$
+  \begin{gathered}
+  P_1^2=P_1,\qquad P_2^2=P_2,\\
+  P_1^\dagger=P_1,\qquad P_2^\dagger=P_2,\\
+  P_1P_2=P_2P_1=0,\\
+  P_1+P_2=I_2.
+  \end{gathered}
+  $$
+  Contoh ini memperlihatkan bahwa diagonalisasi uniter dan dekomposisi spektral merupakan dua cara yang ekuivalen untuk merepresentasikan matriks swadjoin. Diagonalisasi uniter menyajikan matriks dalam basis ortonormal yang terdiri atas vektor-vektor eigen, sedangkan dekomposisi spektral menyajikannya sebagai kombinasi linear proyektor-proyektor ortogonal dengan koefisien berupa nilai-nilai eigen.
+</p>
+
 </div>
 </div>
 
@@ -44125,85 +44933,1283 @@ vektor \((\pmb{u}_i\pmb{u}_i')\pmb{x}\) adalah proyeksi  orthogonal dari \(\pmb{
 oleh vektor \(\pmb{u_i}\) (\(\langle\pmb{u_i}\rangle\)).
 </p>
 
+
 <div class="example-container">
 <div class="example-header" onclick="this.parentElement.classList.toggle('active')">
 <span id="Contoh159"><b>6.6.11. Contoh (Real)</b></span>
 <span class="example-arrow">▼</span>
 </div>
 <div class="example-box">
+
 <p align="justify">
-Dibahas lagi matriks simetri
-$$		
-A=\begin{bmatrix}6 & -2 & -1\cr -2 & 6 & -1\cr -1 & -1 & 5\end{bmatrix}.       
-$$		
-Nilai eigen dari \(A\) didapat dari polininomial karakteristik matriks \(A\)  yatitu \(p(\lambda)\) dengan menyelesaikan \(\det(\lambda\ I-A)=0\), didapat
+Diberikan matriks simetri
 $$
-\begin{eqnarray*} 
-p(\lambda)  &=& {\lambda}^{3}-17\,{\lambda}^{2}+90\,\lambda-144\\ &=& \left( \lambda-8\right) \,\left( \lambda-6\right) \,\left( \lambda-3\right).
-\end{eqnarray*}
+A=\begin{bmatrix}
+6 & -2 & -1\\
+-2 & 6 & -1\\
+-1 & -1 & 5
+\end{bmatrix}.
 $$
-Terlihat bahwa nilai-eigen dari \(A\) berbeda, yaitu \(\lambda_1=8, \ \lambda_2=6\) dan \(\lambda_3=3\).
-Vektor-eigen dari \(A\) yang bersesuaian dengan nilai-eigen adalah:
-$$	
-\lambda_1=8\ \Rightarrow\ \pmb{v}_1=\begin{bmatrix}-1\cr 1\cr 0\end{bmatrix}, \lambda_2=6\ \Rightarrow\ \pmb{v}_2=\begin{bmatrix}-1\cr -1\cr 2\end{bmatrix},\ \lambda_3=3\ \Rightarrow\ \pmb{v}_3=\begin{bmatrix}1\cr 1\cr 1\end{bmatrix}
-$$		
-dan
-$$		
-\left<\pmb{v}_1,\pmb{v}_2\right> = 0 , \left<\pmb{v}_1,\pmb{v}_3\right> = 0\ \mathrm{dan}\  \left<\pmb{v}_2,\pmb{v}_3\right> = 0\ .
-$$		
-Terlihat bahwa vektor-vektor \(\pmb{v}_1,\pmb{v}_2,\pmb{v}_3\) saling orthogonal. Dengan melakukan penormalan didapat
-$$		
-\pmb{u}_1=\frac{\pmb{v}_1}{\|\pmb{v}_1\|}=\left[\begin{array}{r}\frac{1}{2} \, \sqrt{2} \\-\frac{1}{2} \, \sqrt{2} \\ 0\end{array}\right],\ \pmb{u}_2=\frac{\pmb{v}_2}{\|\pmb{v}_2\|}=\left[\begin{array}{r}\frac{1}{6} \, \sqrt{3} \\ \frac{1}{6} \, \sqrt{6} \\ -\frac{1}{3}\, \sqrt{6}\end{array}\right],\ \pmb{u}_3=\frac{\pmb{v}_3}{\|\pmb{v}_3\|}\left[\begin{array}{r}\frac{1}{3} \, \sqrt{3} \\ \frac{1}{3} \, \sqrt{3} \\ \frac{1}{3} \, \sqrt{3}\end{array}\right] 
-$$		
-dan matriks
-$$		
-P=[\pmb{u}_1\ \pmb{u}_2\ \pmb{u}_3]=\left[\begin{array}{rrr}\frac{1}{2} \, \sqrt{2} & \frac{1}{6} \, \sqrt{6} & \frac{1}{3}\, \sqrt{3} \\-\frac{1}{2} \, \sqrt{2} & \frac{1}{6} \, \sqrt{6} & \frac{1}{3}\, \sqrt{3} \\0 & -\frac{1}{3} \, \sqrt{6} & \frac{1}{3} \, \sqrt{3}\end{array}\right].
-$$		
-Dapat ditunjukkan bahwa \(P'AP=D\) dengan \(D\) matriks diagonal, elemen elemen diagonalnya adalah \(8,\ 6\) dan \(3\) sebagai berikut:
+Matriks $A$ merupakan matriks simetri karena memenuhi
 $$
-\begin{eqnarray*}
-P'AP &=& \left[\begin{array}{rrr} \frac{1}{2} \, \sqrt{2} & -\frac{1}{2} \, \sqrt{2} & 0 \\ \frac{1}{6} \, \sqrt{6} & \frac{1}{6} \, \sqrt{6} & -\frac{1}{3} \, \sqrt{6} \\ \frac{1}{3} \, \sqrt{3} & \frac{1}{3} \, \sqrt{3} & \frac{1}{3} \, \sqrt{3} \end{array}\right]\left[\begin{array}{rrr} 6 & -2 & -1 \\ -2 & 6 & -1 \\ -1 & -1 & 5 \end{array}\right]\left[\begin{array}{rrr} \frac{1}{2} \, \sqrt{2} & \frac{1}{6} \, \sqrt{6} & \frac{1}{3} \, \sqrt{3} \\ -\frac{1}{2} \, \sqrt{2} & \frac{1}{6} \, \sqrt{6} & \frac{1}{3} \, \sqrt{3} \\ 0 & -\frac{1}{3} \, \sqrt{6} & \frac{1}{3} \, \sqrt{3} \end{array}\right]\\
-&=&\left[\begin{array}{rrr} 8 & 0 & 0 \\ 0 & 6 & 0 \\ 0 & 0 & 3 \end{array}\right].
-\end{eqnarray*}
+A'=A,
 $$
-Vektor-vektor \(\pmb{u}_1, \pmb{u}_2\) dan \(\pmb{u}_3\) memenuhi
-$$
-8\pmb{u}_1\pmb{u}_1'+6\pmb{u}_2\pmb{u}_2'+3\pmb{u}_3\pmb{u}_3'=\left[\begin{array}{rrr} 6 & -2 & -1 \\ -2 & 6 & -1 \\ -1 & -1 & 5 \end{array}\right]=A.
-$$
-Selanjutnya bila diberikan vektor
-$$		
-\pmb{x} =\begin{bmatrix}1\cr 2\cr 3\end{bmatrix}, 
-$$		
-maka dapat ditunjukkan bahwa proyeksi \(\pmb{x}\) pada \(\langle\pmb{u}_1\rangle\) adalah \((\pmb{u}_1 \pmb{u}_1')\pmb{x}\) sebagai berikut
-$$	
-(\pmb{u}_1\pmb{u}_1')\pmb{x} = \begin{bmatrix}\frac{1}{2} & -\frac{1}{2} & 0\cr -\frac{1}{2} & \frac{1}{2} & 0\cr 0 & 0 & 0\end{bmatrix}\begin{bmatrix}1\cr 2\cr 3\end{bmatrix}=\begin{bmatrix}-\frac{1}{2}\cr \frac{1}{2}\cr 0\end{bmatrix}
-$$
-Sedangkan proyeksi dari \(\pmb{x}\) pada \(\langle\pmb{u}_1\rangle\) diberikan oleh
-$$		
-(\langle\pmb{x},\pmb{u}_1\rangle/\langle\pmb{u}_1,\pmb{u}_1\rangle)\pmb{u}_1,
-$$		
-yaitu:
-$$		
-(\langle\pmb{x},\pmb{u}_1\rangle/\langle\pmb{u}_1,\pmb{u}_1\rangle)\pmb{u}_1 = \left\{\begin{bmatrix}1 & 2 & 3\end{bmatrix}\begin{bmatrix}-\frac{1}{\sqrt{2}}\cr \frac{1}{\sqrt{2}}\cr 0\end{bmatrix}\right\}\begin{bmatrix}-\frac{1}{\sqrt{2}}\cr \frac{1}{\sqrt{2}}\cr 0\end{bmatrix}=\begin{bmatrix}-\frac{1}{2}\cr \frac{1}{2}\cr 0\end{bmatrix}
-$$		
-Terlihat bahwa
-$$		
-(\pmb{u}_1\pmb{u}_1')\pmb{x} = (\langle\pmb{x},\pmb{u}_1\rangle/\langle\pmb{u}_1,\pmb{u}_1\rangle)\pmb{u}_1.
-$$		
-Juga bisa ditunjukkan bahwa vektor
-$$		
-\pmb{x}-(\pmb{u}_1\pmb{u}_1')\pmb{x}
-$$
-orthogonal dengan vektor \(\pmb{u}_1\) dan
-$$	
-\pmb{x}=(\pmb{u}_1\pmb{u}_1')\pmb{x}+(\pmb{x}-(\pmb{u}_1 \pmb{u}_1')\pmb{x}).
-$$		
-Vektor \(\pmb{x}-(\pmb{u}_1\pmb{u}_1')\pmb{x}\)  dan \(\pmb{u}_1\) adalah
-$$		
-\pmb{x}-(\pmb{u}_1\pmb{u}_1')\pmb{x} =\begin{bmatrix}\frac{3}{2}\cr \frac{3}{2}\cr 3\end{bmatrix}\ \ \mathrm{dan}\ \ \pmb{u_1} = \begin{bmatrix}-\frac{1}{\sqrt{2}}\cr \frac{1}{\sqrt{2}}\cr 0\end{bmatrix}.
-$$		
-Terlihat bahwa vektor \(\pmb{x}-(\pmb{u}_1\pmb{u}_1')\pmb{x}\) orthogonal dengan \(\pmb{u}_1.\qquad\qquad\spadesuit\)<br>
+dengan $A'$ menyatakan transpos dari $A$. Berdasarkan teorema spektral untuk matriks real simetri, seluruh nilai eigen matriks $A$ merupakan bilangan real dan terdapat basis ortonormal yang terdiri atas vektor-vektor eigennya. Dengan kata lain, matriks $A$ dapat didiagonalisasi secara ortogonal.
 </p>
+
+<p align="justify">
+Dalam contoh ini, kita akan menentukan nilai-nilai eigen, vektor-vektor eigen, dan matriks ortogonal yang mendiagonalisasi $A$. Selanjutnya, kita akan memperlihatkan hubungan antara dekomposisi spektral, proyektor ortogonal, dan proyeksi suatu vektor pada ruang eigen.
+</p>
+
+<h3><b>1. Menentukan nilai-nilai eigen</b></h3>
+
+<p align="justify">
+Nilai-nilai eigen dari $A$ diperoleh dengan menyelesaikan persamaan karakteristik
+$$
+\det(\lambda I_3-A)=0.
+$$
+Pertama, kita bentuk matriks
+$$
+\lambda I_3-A=
+\begin{bmatrix}
+\lambda-6&2&1\\
+2&\lambda-6&1\\
+1&1&\lambda-5
+\end{bmatrix}.
+$$
+Dengan menggunakan ekspansi kofaktor pada baris pertama, diperoleh
+$$
+\begin{aligned}
+p(\lambda)
+&=\det(\lambda I_3-A)\\
+&=(\lambda-6)
+\begin{vmatrix}
+\lambda-6&1\\
+1&\lambda-5
+\end{vmatrix}
+-2
+\begin{vmatrix}
+2&1\\
+1&\lambda-5
+\end{vmatrix}\\
+&\quad+
+\begin{vmatrix}
+2&\lambda-6\\
+1&1
+\end{vmatrix}\\
+&=(\lambda-6)\big[(\lambda-6)(\lambda-5)-1\big]\\
+&\quad-2\big[2(\lambda-5)-1\big]
++\big[2-(\lambda-6)\big]\\
+&=(\lambda-6)(\lambda^2-11\lambda+29)\\
+&\quad-2(2\lambda-11)+(8-\lambda)\\
+&=\lambda^3-17\lambda^2+90\lambda-144.
+\end{aligned}
+$$
+Selanjutnya, polinomial karakteristik tersebut dapat difaktorkan menjadi
+$$
+\begin{aligned}
+p(\lambda)
+&=\lambda^3-17\lambda^2+90\lambda-144\\
+&=(\lambda-8)(\lambda-6)(\lambda-3).
+\end{aligned}
+$$
+Dengan demikian, persamaan karakteristik mempunyai tiga akar berbeda, yaitu
+$$
+\boxed{
+\lambda_1=8,\qquad
+\lambda_2=6,\qquad
+\lambda_3=3.
+}
+$$
+Ketiga nilai eigen tersebut merupakan bilangan real dan berbeda satu sama lain. Karena $A$ merupakan matriks simetri, vektor-vektor eigen yang bersesuaian dengan ketiga nilai eigen tersebut saling ortogonal.
+</p>
+
+<h3><b>2. Menentukan vektor-vektor eigen</b></h3>
+
+<p align="justify">
+Untuk menentukan vektor eigen yang bersesuaian dengan suatu nilai eigen $\lambda$, kita menyelesaikan sistem persamaan linear
+$$
+(A-\lambda I_3)\mathbf{x}=\mathbf{0},
+$$
+dengan
+$$
+\mathbf{x}=
+\begin{bmatrix}
+x_1\\x_2\\x_3
+\end{bmatrix}.
+$$
+Kita lakukan perhitungan untuk masing-masing nilai eigen.
+</p>
+
+<p align="justify">
+<b>a. Vektor eigen untuk $\lambda_1=8$.</b>
+Dengan mensubstitusikan $\lambda_1=8$, diperoleh
+$$
+A-8I_3=
+\begin{bmatrix}
+-2&-2&-1\\
+-2&-2&-1\\
+-1&-1&-3
+\end{bmatrix}.
+$$
+Persamaan $(A-8I_3)\mathbf{x}=\mathbf{0}$ menghasilkan sistem
+$$
+\begin{cases}
+-2x_1-2x_2-x_3=0,\\
+-2x_1-2x_2-x_3=0,\\
+-x_1-x_2-3x_3=0.
+\end{cases}
+$$
+Dari persamaan pertama dan ketiga, diperoleh
+$$
+\begin{cases}
+2x_1+2x_2+x_3=0,\\
+x_1+x_2+3x_3=0.
+\end{cases}
+$$
+Mengalikan persamaan kedua dengan $2$ dan mengurangkannya dari persamaan pertama menghasilkan
+$$
+-5x_3=0.
+$$
+Jadi, $x_3=0$. Selanjutnya,
+$$
+x_1+x_2=0
+\quad\Longrightarrow\quad
+x_2=-x_1.
+$$
+Dengan mengambil $x_1=-1$, diperoleh $x_2=1$. Jadi, salah satu vektor eigen yang bersesuaian dengan $\lambda_1=8$ adalah
+$$
+\boxed{
+\mathbf{v}_1=
+\begin{bmatrix}
+-1\\1\\0
+\end{bmatrix}.
+}
+$$
+</p>
+
+<p align="justify">
+<b>b. Vektor eigen untuk $\lambda_2=6$.</b>
+Untuk $\lambda_2=6$, diperoleh
+$$
+A-6I_3=
+\begin{bmatrix}
+0&-2&-1\\
+-2&0&-1\\
+-1&-1&-1
+\end{bmatrix}.
+$$
+Persamaan $(A-6I_3)\mathbf{x}=\mathbf{0}$ menghasilkan
+$$
+\begin{cases}
+-2x_2-x_3=0,\\
+-2x_1-x_3=0,\\
+-x_1-x_2-x_3=0.
+\end{cases}
+$$
+Dari dua persamaan pertama diperoleh
+$$
+x_3=-2x_2,\qquad x_3=-2x_1.
+$$
+Dengan demikian,
+$$
+x_1=x_2.
+$$
+Substitusi ke persamaan ketiga memberikan
+$$
+-2x_1-x_3=0,
+$$
+yang konsisten dengan persamaan sebelumnya. Dengan mengambil $x_1=x_2=-1$, diperoleh $x_3=2$. Jadi,
+$$
+\boxed{
+\mathbf{v}_2=
+\begin{bmatrix}
+-1\\-1\\2
+\end{bmatrix}.
+}
+$$
+</p>
+
+<p align="justify">
+<b>c. Vektor eigen untuk $\lambda_3=3$.</b>
+Untuk $\lambda_3=3$, diperoleh
+$$
+A-3I_3=
+\begin{bmatrix}
+3&-2&-1\\
+-2&3&-1\\
+-1&-1&2
+\end{bmatrix}.
+$$
+Persamaan $(A-3I_3)\mathbf{x}=\mathbf{0}$ menghasilkan
+$$
+\begin{cases}
+3x_1-2x_2-x_3=0,\\
+-2x_1+3x_2-x_3=0,\\
+-x_1-x_2+2x_3=0.
+\end{cases}
+$$
+Dengan mengurangkan persamaan kedua dari persamaan pertama, diperoleh
+$$
+5x_1-5x_2=0,
+$$
+sehingga
+$$
+x_1=x_2.
+$$
+Selanjutnya, dari persamaan ketiga diperoleh
+$$
+x_3=\frac{x_1+x_2}{2}=x_1.
+$$
+Dengan mengambil $x_1=1$, kita mendapatkan
+$$
+\boxed{
+\mathbf{v}_3=
+\begin{bmatrix}
+1\\1\\1
+\end{bmatrix}.
+}
+$$
+</p>
+
+<p align="justify">
+Jadi, vektor-vektor eigen yang bersesuaian dengan ketiga nilai eigen adalah
+$$
+\begin{aligned}
+\lambda_1=8&\quad\Longrightarrow\quad
+\mathbf{v}_1=
+\begin{bmatrix}-1\\1\\0\end{bmatrix},\\[6pt]
+\lambda_2=6&\quad\Longrightarrow\quad
+\mathbf{v}_2=
+\begin{bmatrix}-1\\-1\\2\end{bmatrix},\\[6pt]
+\lambda_3=3&\quad\Longrightarrow\quad
+\mathbf{v}_3=
+\begin{bmatrix}1\\1\\1\end{bmatrix}.
+\end{aligned}
+$$
+</p>
+
+<h3><b>3. Memeriksa ortogonalitas vektor-vektor eigen</b></h3>
+
+<p align="justify">
+Karena $A$ merupakan matriks simetri dan ketiga nilai eigennya berbeda, teorema spektral menjamin bahwa vektor-vektor eigen yang bersesuaian saling ortogonal. Kita dapat memeriksanya secara langsung menggunakan hasil kali dalam standar pada $\mathbb R^3$.
+</p>
+
+<p align="justify">
+Pertama, untuk $\mathbf{v}_1$ dan $\mathbf{v}_2$ diperoleh
+$$
+\begin{aligned}
+\langle\mathbf{v}_1,\mathbf{v}_2\rangle
+&=(-1)(-1)+(1)(-1)+(0)(2)\\
+&=1-1+0\\
+&=0.
+\end{aligned}
+$$
+Kedua, untuk $\mathbf{v}_1$ dan $\mathbf{v}_3$ diperoleh
+$$
+\begin{aligned}
+\langle\mathbf{v}_1,\mathbf{v}_3\rangle
+&=(-1)(1)+(1)(1)+(0)(1)\\
+&=-1+1\\
+&=0.
+\end{aligned}
+$$
+Ketiga, untuk $\mathbf{v}_2$ dan $\mathbf{v}_3$ diperoleh
+$$
+\begin{aligned}
+\langle\mathbf{v}_2,\mathbf{v}_3\rangle
+&=(-1)(1)+(-1)(1)+(2)(1)\\
+&=-1-1+2\\
+&=0.
+\end{aligned}
+$$
+Jadi,
+$$
+\boxed{
+\begin{aligned}
+\langle\mathbf{v}_1,\mathbf{v}_2\rangle&=0,\\
+\langle\mathbf{v}_1,\mathbf{v}_3\rangle&=0,\\
+\langle\mathbf{v}_2,\mathbf{v}_3\rangle&=0.
+\end{aligned}
+}
+$$
+Dengan demikian, ketiga vektor eigen tersebut saling ortogonal. Karena ketiganya tidak nol dan saling bebas linear, ketiga vektor tersebut membentuk basis ortogonal bagi $\mathbb R^3$.
+</p>
+
+<h3><b>4. Membentuk basis ortonormal</b></h3>
+
+<p align="justify">
+Agar diperoleh basis ortonormal, kita perlu menormalisasi masing-masing vektor eigen. Untuk suatu vektor taknol $\mathbf{v}$, vektor satuannya didefinisikan sebagai
+$$
+\mathbf{u}=\frac{\mathbf{v}}{\|\mathbf{v}\|}.
+$$
+Norma suatu vektor pada $\mathbb R^3$ diberikan oleh
+$$
+\|\mathbf{v}\|=\sqrt{x_1^2+x_2^2+x_3^2}.
+$$
+</p>
+
+<p align="justify">
+<b>a. Normalisasi $\mathbf{v}_1$.</b>
+Norma vektor pertama adalah
+$$
+\begin{aligned}
+\|\mathbf{v}_1\|
+&=\sqrt{(-1)^2+1^2+0^2}\\
+&=\sqrt{2}.
+\end{aligned}
+$$
+Dengan demikian,
+$$
+\begin{aligned}
+\mathbf{u}_1
+&=\frac{\mathbf{v}_1}{\|\mathbf{v}_1\|}\\
+&=\frac{1}{\sqrt2}
+\begin{bmatrix}-1\\1\\0\end{bmatrix}\\
+&=
+\begin{bmatrix}
+-\dfrac{\sqrt2}{2}\\
+\dfrac{\sqrt2}{2}\\
+0
+\end{bmatrix}.
+\end{aligned}
+$$
+</p>
+
+<p align="justify">
+<b>b. Normalisasi $\mathbf{v}_2$.</b>
+Norma vektor kedua adalah
+$$
+\begin{aligned}
+\|\mathbf{v}_2\|
+&=\sqrt{(-1)^2+(-1)^2+2^2}\\
+&=\sqrt{1+1+4}\\
+&=\sqrt6.
+\end{aligned}
+$$
+Dengan demikian,
+$$
+\begin{aligned}
+\mathbf{u}_2
+&=\frac{\mathbf{v}_2}{\|\mathbf{v}_2\|}\\
+&=\frac{1}{\sqrt6}
+\begin{bmatrix}-1\\-1\\2\end{bmatrix}\\
+&=
+\begin{bmatrix}
+-\dfrac{\sqrt6}{6}\\
+-\dfrac{\sqrt6}{6}\\
+\dfrac{\sqrt6}{3}
+\end{bmatrix}.
+\end{aligned}
+$$
+Kita juga dapat menggunakan vektor dengan arah berlawanan, yaitu
+$$
+\mathbf{u}_2=
+\begin{bmatrix}
+\dfrac{\sqrt6}{6}\\
+\dfrac{\sqrt6}{6}\\
+-\dfrac{\sqrt6}{3}
+\end{bmatrix},
+$$
+karena perkalian vektor eigen dengan skalar taknol tidak mengubah ruang eigennya. Untuk konsistensi dengan matriks $P$ yang akan dibentuk, kita gunakan bentuk kedua.
+</p>
+
+<p align="justify">
+<b>c. Normalisasi $\mathbf{v}_3$.</b>
+Norma vektor ketiga adalah
+$$
+\begin{aligned}
+\|\mathbf{v}_3\|
+&=\sqrt{1^2+1^2+1^2}\\
+&=\sqrt3.
+\end{aligned}
+$$
+Dengan demikian,
+$$
+\begin{aligned}
+\mathbf{u}_3
+&=\frac{\mathbf{v}_3}{\|\mathbf{v}_3\|}\\
+&=\frac{1}{\sqrt3}
+\begin{bmatrix}1\\1\\1\end{bmatrix}\\
+&=
+\begin{bmatrix}
+\dfrac{\sqrt3}{3}\\
+\dfrac{\sqrt3}{3}\\
+\dfrac{\sqrt3}{3}
+\end{bmatrix}.
+\end{aligned}
+$$
+</p>
+
+<p align="justify">
+Jadi, diperoleh basis ortonormal
+$$
+\boxed{
+\begin{aligned}
+\mathbf{u}_1&=
+\begin{bmatrix}
+\dfrac{\sqrt2}{2}\\
+-\dfrac{\sqrt2}{2}\\
+0
+\end{bmatrix},\\[8pt]
+\mathbf{u}_2&=
+\begin{bmatrix}
+\dfrac{\sqrt6}{6}\\
+\dfrac{\sqrt6}{6}\\
+-\dfrac{\sqrt6}{3}
+\end{bmatrix},\\[8pt]
+\mathbf{u}_3&=
+\begin{bmatrix}
+\dfrac{\sqrt3}{3}\\
+\dfrac{\sqrt3}{3}\\
+\dfrac{\sqrt3}{3}
+\end{bmatrix}.
+\end{aligned}
+}
+$$
+Perlu diperhatikan bahwa tanda positif atau negatif seluruh komponen suatu vektor eigen dapat dibalik tanpa mengubah sifatnya sebagai vektor eigen. Yang penting adalah vektor-vektor tersebut tetap saling ortogonal dan mempunyai norma satu.
+</p>
+
+<h3><b>5. Membentuk matriks ortogonal dan melakukan diagonalisasi</b></h3>
+
+<p align="justify">
+Selanjutnya, kita bentuk matriks $P$ dengan menjadikan ketiga vektor ortonormal tersebut sebagai kolom-kolomnya:
+$$
+P=[\mathbf{u}_1\ \mathbf{u}_2\ \mathbf{u}_3].
+$$
+Secara eksplisit,
+$$
+P=
+\begin{bmatrix}
+\dfrac{\sqrt2}{2}&\dfrac{\sqrt6}{6}&\dfrac{\sqrt3}{3}\\[6pt]
+-\dfrac{\sqrt2}{2}&\dfrac{\sqrt6}{6}&\dfrac{\sqrt3}{3}\\[6pt]
+0&-\dfrac{\sqrt6}{3}&\dfrac{\sqrt3}{3}
+\end{bmatrix}.
+$$
+Karena kolom-kolom $P$ membentuk basis ortonormal, berlaku
+$$
+P'P=PP'=I_3.
+$$
+Dengan demikian, $P$ merupakan matriks ortogonal dan
+$$
+P'=P^{-1}.
+$$
+</p>
+
+<p align="justify">
+Sekarang kita bentuk matriks diagonal $D$ dengan menempatkan nilai-nilai eigen pada diagonal utama sesuai urutan vektor eigen dalam matriks $P$, yaitu
+$$
+D=
+\begin{bmatrix}
+8&0&0\\
+0&6&0\\
+0&0&3
+\end{bmatrix}.
+$$
+Karena
+$$
+A\mathbf{u}_1=8\mathbf{u}_1,\qquad
+A\mathbf{u}_2=6\mathbf{u}_2,\qquad
+A\mathbf{u}_3=3\mathbf{u}_3,
+$$
+maka
+$$
+AP=PD.
+$$
+Dengan mengalikan kedua ruas dari sebelah kiri dengan $P'$, diperoleh
+$$
+\boxed{P'AP=D.}
+$$
+Jadi, matriks $A$ dapat didiagonalisasi secara ortogonal.
+</p>
+
+<p align="justify">
+Untuk memperjelas hubungan tersebut, kita dapat melakukan perkalian secara bertahap. Pertama,
+$$
+AP=
+\begin{bmatrix}
+4\sqrt2&\sqrt6&\sqrt3\\
+-4\sqrt2&\sqrt6&\sqrt3\\
+0&-2\sqrt6&\sqrt3
+\end{bmatrix}.
+$$
+Di sisi lain,
+$$
+PD=
+\begin{bmatrix}
+8&0&0\\
+0&6&0\\
+0&0&3
+\end{bmatrix}
+\begin{bmatrix}
+\dfrac{\sqrt2}{2}&\dfrac{\sqrt6}{6}&\dfrac{\sqrt3}{3}\\
+-\dfrac{\sqrt2}{2}&\dfrac{\sqrt6}{6}&\dfrac{\sqrt3}{3}\\
+0&-\dfrac{\sqrt6}{3}&\dfrac{\sqrt3}{3}
+\end{bmatrix}
+$$
+$$
+=
+\begin{bmatrix}
+4\sqrt2&\sqrt6&\sqrt3\\
+-4\sqrt2&\sqrt6&\sqrt3\\
+0&-2\sqrt6&\sqrt3
+\end{bmatrix}.
+$$
+Dengan demikian, benar bahwa $AP=PD$, sehingga
+$$
+P'AP=P'PD=D.
+$$
+</p>
+
+<p align="justify">
+Hasil ini menunjukkan bahwa matriks simetri $A$ dapat direpresentasikan dalam basis ortonormal yang terdiri atas vektor-vektor eigennya. Matriks $P$ berfungsi sebagai matriks perubahan basis dari basis ortonormal tersebut ke basis standar, sedangkan $D$ merupakan representasi diagonal dari operator linear yang bersesuaian dengan $A$.
+</p>
+
+<h3><b>6. Menentukan dekomposisi spektral</b></h3>
+
+<p align="justify">
+Dari persamaan diagonalisasi ortogonal
+$$
+P'AP=D,
+$$
+dan karena $P'=P^{-1}$, kita dapat menuliskan
+$$
+A=PDP'.
+$$
+Dengan memperhatikan bentuk matriks diagonal $D$, diperoleh
+$$
+\begin{aligned}
+A
+&=P
+\begin{bmatrix}
+8&0&0\\
+0&6&0\\
+0&0&3
+\end{bmatrix}
+P'\\
+&=8\mathbf{u}_1\mathbf{u}_1'
++6\mathbf{u}_2\mathbf{u}_2'
++3\mathbf{u}_3\mathbf{u}_3'.
+\end{aligned}
+$$
+Dengan demikian, diperoleh dekomposisi spektral
+$$
+\boxed{
+A=8\mathbf{u}_1\mathbf{u}_1'
++6\mathbf{u}_2\mathbf{u}_2'
++3\mathbf{u}_3\mathbf{u}_3'.
+}
+$$
+</p>
+
+<p align="justify">
+Untuk memahami bentuk dekomposisi tersebut, kita definisikan proyektor ortogonal
+$$
+P_1=\mathbf{u}_1\mathbf{u}_1',
+\qquad
+P_2=\mathbf{u}_2\mathbf{u}_2',
+\qquad
+P_3=\mathbf{u}_3\mathbf{u}_3'.
+$$
+Setiap $P_k$ merupakan proyektor ortogonal pada ruang satu dimensi yang dibentang oleh $\mathbf{u}_k$. Oleh karena itu,
+$$
+\boxed{A=8P_1+6P_2+3P_3.}
+$$
+</p>
+
+<p align="justify">
+Kita dapat menghitung masing-masing proyektor secara eksplisit.
+</p>
+
+<p align="justify">
+<b>a. Proyektor $P_1$.</b>
+$$
+\begin{aligned}
+P_1
+&=\mathbf{u}_1\mathbf{u}_1'\\
+&=
+\begin{bmatrix}
+\dfrac{1}{\sqrt2}\\[3pt]
+-\dfrac{1}{\sqrt2}\\[3pt]
+0
+\end{bmatrix}
+\begin{bmatrix}
+\dfrac{1}{\sqrt2}&-\dfrac{1}{\sqrt2}&0
+\end{bmatrix}\\
+&=
+\boxed{
+\begin{bmatrix}
+\dfrac12&-\dfrac12&0\\
+-\dfrac12&\dfrac12&0\\
+0&0&0
+\end{bmatrix}.
+}
+\end{aligned}
+$$
+</p>
+
+<p align="justify">
+<b>b. Proyektor $P_2$.</b>
+$$
+\begin{aligned}
+P_2
+&=\mathbf{u}_2\mathbf{u}_2'\\
+&=\frac16
+\begin{bmatrix}
+1\\1\\-2
+\end{bmatrix}
+\begin{bmatrix}
+1&1&-2
+\end{bmatrix}\\
+&=
+\boxed{
+\frac16
+\begin{bmatrix}
+1&1&-2\\
+1&1&-2\\
+-2&-2&4
+\end{bmatrix}.
+}
+\end{aligned}
+$$
+</p>
+
+<p align="justify">
+<b>c. Proyektor $P_3$.</b>
+$$
+\begin{aligned}
+P_3
+&=\mathbf{u}_3\mathbf{u}_3'\\
+&=\frac13
+\begin{bmatrix}
+1\\1\\1
+\end{bmatrix}
+\begin{bmatrix}
+1&1&1
+\end{bmatrix}\\
+&=
+\boxed{
+\frac13
+\begin{bmatrix}
+1&1&1\\
+1&1&1\\
+1&1&1
+\end{bmatrix}.
+}
+\end{aligned}
+$$
+</p>
+
+<p align="justify">
+Ketiga proyektor tersebut memenuhi relasi kelengkapan
+$$
+P_1+P_2+P_3=I_3.
+$$
+Secara eksplisit,
+$$
+\begin{aligned}
+P_1+P_2+P_3
+&=
+\begin{bmatrix}
+\dfrac12&-\dfrac12&0\\
+-\dfrac12&\dfrac12&0\\
+0&0&0
+\end{bmatrix}\\
+&\quad+
+\frac16
+\begin{bmatrix}
+1&1&-2\\
+1&1&-2\\
+-2&-2&4
+\end{bmatrix}\\
+&\quad+
+\frac13
+\begin{bmatrix}
+1&1&1\\
+1&1&1\\
+1&1&1
+\end{bmatrix}\\
+&=
+\begin{bmatrix}
+1&0&0\\
+0&1&0\\
+0&0&1
+\end{bmatrix}.
+\end{aligned}
+$$
+Dengan demikian, setiap vektor dalam $\mathbb R^3$ dapat diuraikan menjadi jumlah proyeksi ortogonalnya pada ketiga ruang eigen.
+</p>
+
+<p align="justify">
+Selain itu, dekomposisi spektral dapat diperiksa dengan memasukkan ketiga proyektor ke dalam persamaan
+$$
+A=8P_1+6P_2+3P_3.
+$$
+Diperoleh
+$$
+\begin{aligned}
+A
+&=
+8\begin{bmatrix}
+\dfrac12&-\dfrac12&0\\
+-\dfrac12&\dfrac12&0\\
+0&0&0
+\end{bmatrix}\\
+&\quad+
+\frac66
+\begin{bmatrix}
+1&1&-2\\
+1&1&-2\\
+-2&-2&4
+\end{bmatrix}\\
+&\quad+
+\begin{bmatrix}
+1&1&1\\
+1&1&1\\
+1&1&1
+\end{bmatrix}\\
+&=
+\begin{bmatrix}
+6&-2&-1\\
+-2&6&-1\\
+-1&-1&5
+\end{bmatrix}.
+\end{aligned}
+$$
+Hasil ini tepat sama dengan matriks $A$ semula.
+</p>
+
+<h3><b>7. Memeriksa sifat-sifat proyektor ortogonal</b></h3>
+
+<p align="justify">
+Selanjutnya, kita periksa beberapa sifat penting dari proyektor-proyektor yang telah diperoleh.
+</p>
+
+<p align="justify">
+<b>a. Sifat idempoten.</b>
+Suatu proyektor ortogonal memenuhi
+$$
+P_k^2=P_k.
+$$
+Untuk $P_1$, misalnya,
+$$
+\begin{aligned}
+P_1^2
+&=(\mathbf{u}_1\mathbf{u}_1')
+(\mathbf{u}_1\mathbf{u}_1')\\
+&=\mathbf{u}_1
+(\mathbf{u}_1'\mathbf{u}_1)
+\mathbf{u}_1'\\
+&=\mathbf{u}_1(1)\mathbf{u}_1'\\
+&=P_1.
+\end{aligned}
+$$
+Dengan cara yang sama diperoleh
+$$
+P_2^2=P_2,\qquad P_3^2=P_3.
+$$
+Jadi, ketiga matriks tersebut merupakan proyektor.
+</p>
+
+<p align="justify">
+<b>b. Sifat simetri.</b>
+Karena setiap proyektor dibentuk melalui perkalian $\mathbf{u}_k\mathbf{u}_k'$, berlaku
+$$
+\begin{aligned}
+P_k'
+&=(\mathbf{u}_k\mathbf{u}_k')'\\
+&=\mathbf{u}_k\mathbf{u}_k'\\
+&=P_k.
+\end{aligned}
+$$
+Jadi, setiap proyektor tersebut merupakan matriks simetri.
+</p>
+
+<p align="justify">
+<b>c. Sifat saling ortogonal.</b>
+Karena vektor-vektor $\mathbf{u}_1,\mathbf{u}_2,\mathbf{u}_3$ saling ortogonal, berlaku
+$$
+\mathbf{u}_i'\mathbf{u}_j=0,\qquad i\neq j.
+$$
+Akibatnya,
+$$
+\begin{aligned}
+P_iP_j
+&=(\mathbf{u}_i\mathbf{u}_i')
+(\mathbf{u}_j\mathbf{u}_j')\\
+&=\mathbf{u}_i
+(\mathbf{u}_i'\mathbf{u}_j)
+\mathbf{u}_j'\\
+&=0,\qquad i\neq j.
+\end{aligned}
+$$
+Dengan demikian,
+$$
+\boxed{
+P_iP_j=0,\qquad i\neq j.
+}
+$$
+</p>
+
+<p align="justify">
+<b>d. Relasi kelengkapan.</b>
+Ketiga vektor ortonormal tersebut membentuk basis bagi $\mathbb R^3$. Oleh karena itu,
+$$
+\boxed{P_1+P_2+P_3=I_3.}
+$$
+Relasi ini disebut relasi kelengkapan proyektor ortogonal.
+</p>
+
+<h3><b>8. Menentukan proyeksi suatu vektor pada ruang eigen</b></h3>
+
+<p align="justify">
+Selanjutnya, diberikan vektor
+$$
+\mathbf{x}=
+\begin{bmatrix}
+1\\2\\3
+\end{bmatrix}.
+$$
+Kita akan menentukan proyeksi ortogonal $\mathbf{x}$ pada masing-masing ruang eigen yang dibentang oleh $\mathbf{u}_1$, $\mathbf{u}_2$, dan $\mathbf{u}_3$.
+</p>
+
+<p align="justify">
+<b>a. Proyeksi pada ruang $\langle\mathbf{u}_1\rangle$.</b>
+Karena $\mathbf{u}_1$ merupakan vektor satuan, proyeksi ortogonal $\mathbf{x}$ pada ruang yang dibentang oleh $\mathbf{u}_1$ diberikan oleh
+$$
+\operatorname{proj}_{\langle\mathbf{u}_1\rangle}
+\mathbf{x}
+=(\mathbf{u}_1\mathbf{u}_1')\mathbf{x}.
+$$
+Dengan menggunakan bentuk matriks $P_1$, diperoleh
+$$
+\begin{aligned}
+P_1\mathbf{x}
+&=
+\begin{bmatrix}
+\dfrac12&-\dfrac12&0\\
+-\dfrac12&\dfrac12&0\\
+0&0&0
+\end{bmatrix}
+\begin{bmatrix}
+1\\2\\3
+\end{bmatrix}\\
+&=
+\begin{bmatrix}
+\dfrac12-\dfrac22\\[3pt]
+-\dfrac12+\dfrac22\\[3pt]
+0
+\end{bmatrix}\\
+&=
+\boxed{
+\begin{bmatrix}
+-\dfrac12\\[3pt]
+\dfrac12\\[3pt]
+0
+\end{bmatrix}.
+}
+\end{aligned}
+$$
+Jadi, proyeksi $\mathbf{x}$ pada ruang $\langle\mathbf{u}_1\rangle$ adalah
+$$
+\operatorname{proj}_{\langle\mathbf{u}_1\rangle}
+\mathbf{x}
+=
+\begin{bmatrix}
+-\dfrac12\\[3pt]
+\dfrac12\\[3pt]
+0
+\end{bmatrix}.
+$$
+</p>
+
+<p align="justify">
+Hasil tersebut juga dapat diperoleh menggunakan rumus proyeksi ortogonal pada suatu vektor taknol $\mathbf{u}$, yaitu
+$$
+\operatorname{proj}_{\langle\mathbf{u}\rangle}
+\mathbf{x}
+=
+\frac{\langle\mathbf{x},\mathbf{u}\rangle}
+{\langle\mathbf{u},\mathbf{u}\rangle}\mathbf{u}.
+$$
+Karena $\mathbf{u}_1$ merupakan vektor satuan, maka
+$$
+\langle\mathbf{u}_1,\mathbf{u}_1\rangle=1.
+$$
+Selanjutnya,
+$$
+\begin{aligned}
+\langle\mathbf{x},\mathbf{u}_1\rangle
+&=
+\begin{bmatrix}1&2&3\end{bmatrix}
+\begin{bmatrix}
+\dfrac{1}{\sqrt2}\\[3pt]
+-\dfrac{1}{\sqrt2}\\[3pt]
+0
+\end{bmatrix}\\
+&=\frac{1-2}{\sqrt2}\\
+&=-\frac{1}{\sqrt2}.
+\end{aligned}
+$$
+Dengan demikian,
+$$
+\begin{aligned}
+\operatorname{proj}_{\langle\mathbf{u}_1\rangle}
+\mathbf{x}
+&=
+\left(-\frac{1}{\sqrt2}\right)
+\begin{bmatrix}
+\dfrac{1}{\sqrt2}\\[3pt]
+-\dfrac{1}{\sqrt2}\\[3pt]
+0
+\end{bmatrix}\\
+&=
+\boxed{
+\begin{bmatrix}
+-\dfrac12\\[3pt]
+\dfrac12\\[3pt]
+0
+\end{bmatrix}.
+}
+\end{aligned}
+$$
+Jadi, kedua cara perhitungan memberikan hasil yang sama.
+</p>
+
+<p align="justify">
+<b>b. Proyeksi pada ruang $\langle\mathbf{u}_2\rangle$.</b>
+Dengan menggunakan proyektor $P_2$, diperoleh
+$$
+\begin{aligned}
+P_2\mathbf{x}
+&=
+\frac16
+\begin{bmatrix}
+1&1&-2\\
+1&1&-2\\
+-2&-2&4
+\end{bmatrix}
+\begin{bmatrix}
+1\\2\\3
+\end{bmatrix}\\
+&=
+\frac16
+\begin{bmatrix}
+1+2-6\\
+1+2-6\\
+-2-4+12
+\end{bmatrix}\\
+&=
+\boxed{
+\begin{bmatrix}
+-\dfrac12\\[3pt]
+-\dfrac12\\[3pt]
+1
+\end{bmatrix}.
+}
+\end{aligned}
+$$
+Dengan demikian,
+$$
+\operatorname{proj}_{\langle\mathbf{u}_2\rangle}
+\mathbf{x}
+=
+\begin{bmatrix}
+-\dfrac12\\[3pt]
+-\dfrac12\\[3pt]
+1
+\end{bmatrix}.
+$$
+</p>
+
+<p align="justify">
+<b>c. Proyeksi pada ruang $\langle\mathbf{u}_3\rangle$.</b>
+Dengan menggunakan proyektor $P_3$, diperoleh
+$$
+\begin{aligned}
+P_3\mathbf{x}
+&=
+\frac13
+\begin{bmatrix}
+1&1&1\\
+1&1&1\\
+1&1&1
+\end{bmatrix}
+\begin{bmatrix}
+1\\2\\3
+\end{bmatrix}\\
+&=
+\frac13
+\begin{bmatrix}
+6\\6\\6
+\end{bmatrix}\\
+&=
+\boxed{
+\begin{bmatrix}
+2\\2\\2
+\end{bmatrix}.
+}
+\end{aligned}
+$$
+Jadi,
+$$
+\operatorname{proj}_{\langle\mathbf{u}_3\rangle}
+\mathbf{x}
+=
+\begin{bmatrix}
+2\\2\\2
+\end{bmatrix}.
+$$
+</p>
+
+<p align="justify">
+<b>d. Menguraikan vektor $\mathbf{x}$ menjadi komponen-komponen ortogonal.</b>
+Berdasarkan relasi kelengkapan
+$$
+P_1+P_2+P_3=I_3,
+$$
+diperoleh
+$$
+\begin{aligned}
+\mathbf{x}
+&=(P_1+P_2+P_3)\mathbf{x}\\
+&=P_1\mathbf{x}+P_2\mathbf{x}+P_3\mathbf{x}.
+\end{aligned}
+$$
+Dengan memasukkan hasil proyeksi yang telah diperoleh, diperoleh
+$$
+\begin{aligned}
+\begin{bmatrix}
+1\\2\\3
+\end{bmatrix}
+&=
+\begin{bmatrix}
+-\dfrac12\\[3pt]
+\dfrac12\\[3pt]
+0
+\end{bmatrix}
++
+\begin{bmatrix}
+-\dfrac12\\[3pt]
+-\dfrac12\\[3pt]
+1
+\end{bmatrix}
++
+\begin{bmatrix}
+2\\2\\2
+\end{bmatrix}\\[6pt]
+&=
+\begin{bmatrix}
+1\\2\\3
+\end{bmatrix}.
+\end{aligned}
+$$
+Jadi,
+$$
+\boxed{
+\mathbf{x}=P_1\mathbf{x}+P_2\mathbf{x}+P_3\mathbf{x}.
+}
+$$
+Ketiga komponen tersebut saling ortogonal karena berasal dari ruang-ruang eigen yang saling ortogonal.
+</p>
+
+<h3><b>9. Memeriksa ortogonalitas komponen proyeksi</b></h3>
+
+<p align="justify">
+Kita dapat memeriksa secara langsung bahwa ketiga komponen proyeksi tersebut saling ortogonal. Misalkan
+$$
+\begin{aligned}
+\mathbf{y}_1&=P_1\mathbf{x}
+=\begin{bmatrix}-\dfrac12\\[2pt]\dfrac12\\[2pt]0\end{bmatrix},\\[5pt]
+\mathbf{y}_2&=P_2\mathbf{x}
+=\begin{bmatrix}-\dfrac12\\[2pt]-\dfrac12\\[2pt]1\end{bmatrix},\\[5pt]
+\mathbf{y}_3&=P_3\mathbf{x}
+=\begin{bmatrix}2\\2\\2\end{bmatrix}.
+\end{aligned}
+$$
+Untuk komponen pertama dan kedua,
+$$
+\begin{aligned}
+\langle\mathbf{y}_1,\mathbf{y}_2\rangle
+&=\left(-\frac12\right)\left(-\frac12\right)
++\left(\frac12\right)\left(-\frac12\right)\\
+&\quad +(0)(1)\\
+&=\frac14-\frac14\\
+&=0.
+\end{aligned}
+$$
+Untuk komponen pertama dan ketiga,
+$$
+\begin{aligned}
+\langle\mathbf{y}_1,\mathbf{y}_3\rangle
+&=\left(-\frac12\right)(2)
++\left(\frac12\right)(2)+(0)(2)\\
+&=-1+1\\
+&=0.
+\end{aligned}
+$$
+Untuk komponen kedua dan ketiga,
+$$
+\begin{aligned}
+\langle\mathbf{y}_2,\mathbf{y}_3\rangle
+&=\left(-\frac12\right)(2)
++\left(-\frac12\right)(2)+(1)(2)\\
+&=-1-1+2\\
+&=0.
+\end{aligned}
+$$
+Dengan demikian, ketiga komponen proyeksi memang saling ortogonal.
+</p>
+
+<h3><b>10. Proyeksi dan komplemen ortogonal terhadap $\langle\mathbf{u}_1\rangle$</b></h3>
+
+<p align="justify">
+Selain memperoleh proyeksi ortogonal suatu vektor pada ruang $\langle\mathbf{u}_1\rangle$, kita juga dapat menentukan komponen yang ortogonal terhadap ruang tersebut.
+Secara umum, setiap vektor $\mathbf{x}$ dapat ditulis sebagai
+$$
+\mathbf{x}
+=
+\operatorname{proj}_{\langle\mathbf{u}_1\rangle}\mathbf{x}
++
+\left(
+\mathbf{x}-
+\operatorname{proj}_{\langle\mathbf{u}_1\rangle}\mathbf{x}
+\right).
+$$
+Komponen pertama terletak pada $\langle\mathbf{u}_1\rangle$, sedangkan komponen kedua terletak pada komplemen ortogonalnya, yaitu $\langle\mathbf{u}_1\rangle^\perp$.
+</p>
+
+<p align="justify">
+Untuk vektor $\mathbf{x}$ yang telah diberikan, diperoleh
+$$
+\begin{aligned}
+\mathbf{x}-P_1\mathbf{x}
+&=
+\begin{bmatrix}
+1\\2\\3
+\end{bmatrix}
+-
+\begin{bmatrix}
+-\dfrac12\\[3pt]
+\dfrac12\\[3pt]
+0
+\end{bmatrix}\\[6pt]
+&=
+\boxed{
+\begin{bmatrix}
+\dfrac32\\[3pt]
+\dfrac32\\[3pt]
+3
+\end{bmatrix}.
+}
+\end{aligned}
+$$
+Selanjutnya, kita periksa apakah vektor tersebut ortogonal terhadap $\mathbf{u}_1$:
+$$
+\begin{aligned}
+\left\langle
+\mathbf{x}-P_1\mathbf{x},\mathbf{u}_1
+\right\rangle
+&=
+\begin{bmatrix}
+\dfrac32&\dfrac32&3
+\end{bmatrix}
+\begin{bmatrix}
+\dfrac{1}{\sqrt2}\\[3pt]
+-\dfrac{1}{\sqrt2}\\[3pt]
+0
+\end{bmatrix}\\
+&=\frac{3}{2\sqrt2}-\frac{3}{2\sqrt2}\\
+&=0.
+\end{aligned}
+$$
+Jadi,
+$$
+\boxed{
+\mathbf{x}-P_1\mathbf{x}
+\perp\mathbf{u}_1.
+}
+$$
+Dengan demikian, $\mathbf{x}-P_1\mathbf{x}$ merupakan komponen yang berada dalam komplemen ortogonal $\langle\mathbf{u}_1\rangle^\perp$.
+</p>
+
+<p align="justify">
+Perlu diperhatikan bahwa komplemen ortogonal tersebut merupakan ruang berdimensi dua, bukan hanya satu garis. Dalam contoh ini, karena $\mathbf{u}_2$ dan $\mathbf{u}_3$ saling ortogonal terhadap $\mathbf{u}_1$, berlaku
+$$
+\langle\mathbf{u}_1\rangle^\perp
+=
+\operatorname{span}\{\mathbf{u}_2,\mathbf{u}_3\}.
+$$
+Bahkan, kita dapat menuliskan
+$$
+\begin{aligned}
+\mathbf{x}-P_1\mathbf{x}
+&=P_2\mathbf{x}+P_3\mathbf{x}\\
+&=
+\begin{bmatrix}
+-\dfrac12\\[3pt]
+-\dfrac12\\[3pt]
+1
+\end{bmatrix}
++
+\begin{bmatrix}
+2\\2\\2
+\end{bmatrix}\\
+&=
+\begin{bmatrix}
+\dfrac32\\[3pt]
+\dfrac32\\[3pt]
+3
+\end{bmatrix}.
+\end{aligned}
+$$
+Jadi, dekomposisi ini juga menunjukkan bahwa komponen ortogonal terhadap $\langle\mathbf{u}_1\rangle$ merupakan kombinasi linear dari dua vektor eigen lainnya.
+</p>
+
+<p align="justify">
+<b>Kesimpulan.</b>
+Contoh ini memperlihatkan beberapa konsep penting dalam diagonalisasi matriks simetri dan proyeksi ortogonal.
+</p>
+
+<ol align="justify">
+<li>
+Matriks simetri $A$ mempunyai tiga nilai eigen berbeda, yaitu $8$, $6$, dan $3$.
+</li>
+<li>
+Vektor-vektor eigen yang bersesuaian saling ortogonal dan setelah dinormalisasi membentuk basis ortonormal bagi $\mathbb R^3$.
+</li>
+<li>
+Matriks $P$ yang dibentuk dari vektor-vektor eigen ternormalisasi merupakan matriks ortogonal, sehingga
+$$
+P'AP=D,\qquad P'=P^{-1}.
+$$
+</li>
+<li>
+Matriks $A$ mempunyai dekomposisi spektral
+$$
+A=8P_1+6P_2+3P_3,
+$$
+dengan $P_1,P_2,P_3$ merupakan proyektor ortogonal.
+</li>
+<li>
+Setiap vektor $\mathbf{x}\in\mathbb R^3$ dapat diuraikan menjadi komponen-komponen ortogonal pada ruang-ruang eigen:
+$$
+\mathbf{x}=P_1\mathbf{x}+P_2\mathbf{x}+P_3\mathbf{x}.
+$$
+</li>
+<li>
+Proyeksi ortogonal suatu vektor pada ruang bagian dan komponen yang berada pada komplemen ortogonalnya memberikan dekomposisi yang unik.
+</li>
+</ol>
+
+<p align="justify">
+Dengan demikian, contoh ini menunjukkan bahwa diagonalisasi ortogonal, dekomposisi spektral, dan proyeksi ortogonal bukanlah konsep yang terpisah, melainkan tiga aspek yang saling berkaitan dalam mempelajari operator linear simetri pada ruang hasil kali dalam real.
+</p>
+
+<p align="right">
+  $\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad\spadesuit$
+</p>
+
 </div>
 </div>
 
@@ -44338,80 +46344,410 @@ $$
    <h3><span>6.7. Bentuk Kuadrat</span><span class="dropdown-icon">▼</span></h3>
  </div>
 <div class="subsection-content">
-<p align="justify">
-Bentuk kuadrat memainkan suatu peranan penting dalam masalah <b>optimasi</b>. Sebagai motifasi dan ide bentuk kuadrat, diberikan contoh berikut. misalkan fungsi dari \(\mathbb{R}^2\) ke \(\mathbb{R}\) diberikan oleh
-$$
-q((x_1,x_2)')=8x_1^2-4x_1x_2+5x_2^2
-$$
-Tentukan apakah \(q((0,0)')=0\) adalah maksimum global atau minimum global atau tidak kedua-duanya. Ingat bahwa \(q((0,0)')\) adalah minimum global bila
-$$
+
+<p style="text-align: justify;">
+Bentuk kuadrat memainkan suatu peranan penting dalam masalah <b>optimasi</b>, 
+khususnya dalam menentukan titik maksimum atau minimum suatu fungsi. 
+Bentuk kuadrat juga banyak digunakan dalam optimasi berkendala, analisis kestabilan, 
+metode kuadrat terkecil, serta pemodelan energi dalam berbagai persoalan matematika 
+dan ilmu terapan. Sebagai motivasi untuk memahami bentuk kuadrat, diberikan contoh berikut.
+
+Misalkan fungsi dari \(\mathbb{R}^2\) ke \(\mathbb{R}\) diberikan oleh
+\[
+q((x_1,x_2)')=8x_1^2-4x_1x_2+5x_2^2.
+\]
+Tentukan apakah \(q((0,0)')=0\) merupakan maksimum global, minimum global, 
+atau bukan keduanya.
+
+Ingat bahwa \(q((0,0)')=0\) merupakan <b>minimum global</b> apabila
+\[
 q((0,0)')\leq q((x_1,x_2)')
-$$
-untuk semua \((x_1,x_2)'\in\mathbb{R}^2\). Maksimum global didefinisikan dengan cara  analogi (mengganti \(\leq\) dengan \(\geq\)).<br>
-<br>
-Ada beberapa cara untuk menyelesaikan masalah pada contoh yang diberikan. Disini akan digunakan matriks untuk menyelesaikannya. Dalam hal ini, dapat ditulis
-$$
-\begin{eqnarray*}
-q(\begin{bmatrix}
-x_1 \\ 
-x_2
-\end{bmatrix}) &=& 8x_1^2-4x_1x_2+5x_2^2\\
-&=& \begin{bmatrix}
-x_1 & x_2
-\end{bmatrix}\begin{bmatrix}
-8x_1-2x_2 \\ 
--2x_1 + 5x_2
-\end{bmatrix}\\
-&=& \begin{bmatrix}
-	x_1 & x_2
-\end{bmatrix}\begin{bmatrix}
-	8 & -2 \\ 
-	-2 & 5
-	\end{bmatrix}\begin{bmatrix}
+\]
+untuk setiap \((x_1,x_2)'\in\mathbb{R}^2\). 
+Dengan kata lain, nilai fungsi di titik asal tidak boleh lebih besar daripada 
+nilai fungsi di titik mana pun dalam \(\mathbb{R}^2\). 
+Sebaliknya, \(q((0,0)')=0\) merupakan <b>maksimum global</b> apabila
+\[
+q((0,0)')\geq q((x_1,x_2)')
+\]
+untuk setiap \((x_1,x_2)'\in\mathbb{R}^2\).
+
+Perlu diperhatikan bahwa kedua definisi tersebut menyangkut seluruh titik 
+dalam \(\mathbb{R}^2\), bukan hanya titik-titik yang berada di sekitar titik asal. 
+Oleh karena itu, kita perlu membuktikan bahwa pertidaksamaan yang bersangkutan 
+berlaku untuk setiap pasangan bilangan real \(x_1,x_2\).
+</p>
+
+<p style="text-align: justify;">
+Ada beberapa cara untuk menyelesaikan masalah pada contoh yang diberikan. 
+Di sini akan digunakan representasi matriks dan sifat nilai eigen dari matriks simetri. 
+Gagasan utamanya adalah mengubah bentuk kuadrat ke dalam sistem koordinat baru 
+yang sumbu-sumbunya merupakan vektor-vektor eigen dari matriks yang bersangkutan. 
+Dengan demikian, suku campuran \(x_1x_2\) dapat dihilangkan sehingga bentuk kuadrat 
+menjadi lebih sederhana.
+
+Dalam hal ini, bentuk kuadrat dapat ditulis sebagai
+\[
+\begin{align*}
+q\left(\begin{bmatrix}
 x_1\\
 x_2
+\end{bmatrix}\right)
+&= 8x_1^2-4x_1x_2+5x_2^2\\
+&=
+\begin{bmatrix}
+x_1 & x_2
 \end{bmatrix}
-\end{eqnarray*}
-$$
-Secara ringkas, didapat  
-$$
-q(\pmb{x})=\pmb{x'}A\pmb{x}
-$$
+\begin{bmatrix}
+8x_1-2x_2\\
+-2x_1+5x_2
+\end{bmatrix}\\
+&=
+\begin{bmatrix}
+x_1 & x_2
+\end{bmatrix}
+\begin{bmatrix}
+8 & -2\\
+-2 & 5
+\end{bmatrix}
+\begin{bmatrix}
+x_1\\
+x_2
+\end{bmatrix}.
+\end{align*}
+\]
+Koefisien \(-4\) pada suku campuran dibagi menjadi dua bagian, yaitu
+\(-2\) dan \(-2\), yang ditempatkan pada posisi simetris di luar diagonal 
+matriks. Hal ini memungkinkan bentuk kuadrat dinyatakan menggunakan 
+matriks simetri.
+
+Secara ringkas, didapat
+\[
+q(\pmb{x})=\pmb{x}'A\pmb{x}
+\]
 dengan
-$$
-A=\begin{bmatrix}8 & -2\\ -2 & 5 \end{bmatrix}\ \mathrm{dan}\ \pmb{x}=\begin{bmatrix}x_1\\ x_2\end{bmatrix}.
-$$
-Matriks \(A\) simetri, dari pembahasan sebelumnya ada basis-eigen orthonormal \(\pmb{v}_1,\pmb{v}_2\) untuk \(A\). Didapat
-$$
-\pmb{v}_1=\begin{bmatrix}
-\frac{2}{\sqrt{5}} \\ 
--\frac{1}{\sqrt{5}}
-\end{bmatrix},\ \pmb{v}_2=\begin{bmatrix}
-\frac{1}{\sqrt{5}} \\ 
-\frac{2}{\sqrt{5}}
+\[
+A=\begin{bmatrix}
+8 & -2\\
+-2 & 5
 \end{bmatrix}
-$$
-yang bersesuaian dengan nilai-eigen \(\lambda_1=9\) dan \(\lambda_2=4\). Bila \(\pmb{x}=c_1\pmb{v}_1+c_2\pmb{v}_2\) dengan \(c_1,c_2\in\mathbb{R}\) didapat
-$$
-\begin{eqnarray*}
-q(\pmb{x})&=&\pmb{x'}A\pmb{x}\\
-&=&(c_1\pmb{v}_1+c_2\pmb{v}_2)'(c_1\lambda_1\pmb{v}_1+c_2\lambda_2\pmb{v}_2)\\
-&=&\lambda_1c_1^2+\lambda_2c_2^2\\
-&=&9c_1^2+4c_2^2\ .
-\end{eqnarray*}
-$$
-Terlihat bahwa \(q(\pmb{x}) > 0\) untuk semua \(\pmb{x}\neq\pmb{0}\), sebab setidaknya satu diantara \(9c_1^2\) dan \(4c_2^2\) adalah positip.
-Jadi \(q((0,0)')=0\) adalah minimum global. Hasil yang telah didapat menunjukkan bahwa sistem koordinat \(c_1,c_2\) didifinisikan sebagai suatu basis-eigen dari \(A\). Bentuk 
-$$
-9c_1^2+4c_2^2
-$$
-lebih mudah dibandingkan dengan bentuk aslinya
-$$
-8x_1^2-4x_1x_2+5x_2^2.
-$$
-Dua sistem koordinat dari apa yang telah dibahas ini diberikan oleh Gambar 
-(klik tombol <b><mark>Gambar</mark></b>) berikut.
+\quad\mathrm{dan}\quad
+\pmb{x}=\begin{bmatrix}
+x_1\\
+x_2
+\end{bmatrix}.
+\]
+
+Matriks \(A\) merupakan matriks simetri karena \(A'=A\). 
+Berdasarkan teorema spektral untuk matriks simetri real, terdapat suatu 
+basis ortonormal yang terdiri atas vektor-vektor eigen dari \(A\). 
+Artinya, kita dapat memilih vektor-vektor eigen yang saling ortogonal 
+dan masing-masing mempunyai panjang satu.
+
+Untuk menentukan nilai-nilai eigen, kita menyelesaikan persamaan karakteristik
+\[
+\det(A-\lambda I)=0.
+\]
+Dengan demikian,
+\[
+\begin{align*}
+\det(A-\lambda I)
+&=
+\begin{vmatrix}
+8-\lambda & -2\\
+-2 & 5-\lambda
+\end{vmatrix}\\
+&=(8-\lambda)(5-\lambda)-4\\
+&=\lambda^2-13\lambda+36\\
+&=(\lambda-9)(\lambda-4)=0.
+\end{align*}
+\]
+Jadi, nilai-nilai eigen dari \(A\) adalah
+\[
+\lambda_1=9,\qquad \lambda_2=4.
+\]
+
+Selanjutnya, untuk \(\lambda_1=9\), kita mencari solusi tak nol dari
+\[
+(A-9I)\pmb{v}_1=\pmb{0}.
+\]
+Diperoleh
+\[
+\begin{bmatrix}
+-1 & -2\\
+-2 & -4
+\end{bmatrix}
+\begin{bmatrix}
+v_{11}\\
+v_{12}
+\end{bmatrix}
+=
+\begin{bmatrix}
+0\\
+0
+\end{bmatrix}.
+\]
+Persamaan tersebut memberikan \(v_{11}=-2v_{12}\). 
+Dengan memilih \(v_{11}=2\) dan \(v_{12}=-1\), diperoleh vektor eigen
+\[
+\begin{bmatrix}
+2\\
+-1
+\end{bmatrix}.
+\]
+Setelah dinormalisasi, diperoleh
+\[
+\pmb{v}_1=
+\begin{bmatrix}
+\frac{2}{\sqrt{5}}\\
+-\frac{1}{\sqrt{5}}
+\end{bmatrix}.
+\]
+
+Dengan cara yang sama, untuk \(\lambda_2=4\), persamaan
+\[
+(A-4I)\pmb{v}_2=\pmb{0}
+\]
+memberikan
+\[
+\begin{bmatrix}
+4 & -2\\
+-2 & 1
+\end{bmatrix}
+\begin{bmatrix}
+v_{21}\\
+v_{22}
+\end{bmatrix}
+=
+\begin{bmatrix}
+0\\
+0
+\end{bmatrix}.
+\]
+Diperoleh \(v_{22}=2v_{21}\). Dengan memilih \(v_{21}=1\) 
+dan \(v_{22}=2\), kemudian melakukan normalisasi, didapat
+\[
+\pmb{v}_2=
+\begin{bmatrix}
+\frac{1}{\sqrt{5}}\\
+\frac{2}{\sqrt{5}}
+\end{bmatrix}.
+\]
+
+Dengan demikian, diperoleh basis eigen ortonormal
+\[
+\pmb{v}_1=
+\begin{bmatrix}
+\frac{2}{\sqrt{5}}\\
+-\frac{1}{\sqrt{5}}
+\end{bmatrix},
+\qquad
+\pmb{v}_2=
+\begin{bmatrix}
+\frac{1}{\sqrt{5}}\\
+\frac{2}{\sqrt{5}}
+\end{bmatrix}.
+\]
+Untuk memastikan bahwa kedua vektor tersebut membentuk basis ortonormal, 
+perhatikan bahwa
+\[
+\|\pmb{v}_1\|^2
+=\frac{4}{5}+\frac{1}{5}=1,
+\qquad
+\|\pmb{v}_2\|^2
+=\frac{1}{5}+\frac{4}{5}=1,
+\]
+dan
+\[
+\pmb{v}_1'\pmb{v}_2
+=\frac{2}{5}-\frac{2}{5}=0.
+\]
+Jadi, kedua vektor tersebut saling ortogonal dan masing-masing mempunyai 
+panjang satu.
+
+Sekarang, misalkan
+\[
+\pmb{x}=c_1\pmb{v}_1+c_2\pmb{v}_2,
+\qquad c_1,c_2\in\mathbb{R}.
+\]
+Karena \(\pmb{v}_1,\pmb{v}_2\) merupakan basis ortonormal, 
+setiap vektor \(\pmb{x}\in\mathbb{R}^2\) dapat dinyatakan secara tunggal 
+dalam bentuk tersebut. Selain itu, koefisien \(c_1,c_2\) dapat diperoleh 
+dengan menggunakan hasil kali dalam:
+\[
+c_1=\pmb{v}_1'\pmb{x}
+=\frac{2x_1-x_2}{\sqrt{5}},
+\qquad
+c_2=\pmb{v}_2'\pmb{x}
+=\frac{x_1+2x_2}{\sqrt{5}}.
+\]
+
+Dengan menggunakan sifat bahwa
+\[
+A\pmb{v}_1=9\pmb{v}_1,
+\qquad
+A\pmb{v}_2=4\pmb{v}_2,
+\]
+diperoleh
+\[
+\begin{align*}
+q(\pmb{x})
+&=\pmb{x}'A\pmb{x}\\
+&=(c_1\pmb{v}_1+c_2\pmb{v}_2)'
+(c_1A\pmb{v}_1+c_2A\pmb{v}_2)\\
+&=(c_1\pmb{v}_1+c_2\pmb{v}_2)'
+(9c_1\pmb{v}_1+4c_2\pmb{v}_2)\\
+&=9c_1^2(\pmb{v}_1'\pmb{v}_1)
++4c_2^2(\pmb{v}_2'\pmb{v}_2)\\
+&\quad+4c_1c_2(\pmb{v}_1'\pmb{v}_2)
++9c_1c_2(\pmb{v}_2'\pmb{v}_1)\\
+&=9c_1^2+4c_2^2.
+\end{align*}
+\]
+Pada langkah terakhir, suku-suku campuran menjadi nol karena
+\(\pmb{v}_1'\pmb{v}_2=0\), sedangkan
+\(\pmb{v}_1'\pmb{v}_1=\pmb{v}_2'\pmb{v}_2=1\).
+
+Jadi, dalam sistem koordinat baru \((c_1,c_2)\), bentuk kuadrat yang 
+semula mengandung suku campuran berubah menjadi
+\[
+q(\pmb{x})=9c_1^2+4c_2^2.
+\]
 </p>
+
+
+<p style="text-align: justify;">
+Terlihat bahwa
+\[
+q(\pmb{x})=9c_1^2+4c_2^2>0
+\]
+untuk setiap \(\pmb{x}\neq\pmb{0}\). Hal ini disebabkan oleh kenyataan 
+bahwa jika \(\pmb{x}\neq\pmb{0}\), maka setidaknya salah satu dari 
+\(c_1\) atau \(c_2\) tidak nol. Karena kedua koefisien \(9\) dan \(4\) 
+bernilai positif, setidaknya salah satu dari \(9c_1^2\) dan \(4c_2^2\) 
+bernilai positif, sedangkan yang lainnya tidak negatif.
+
+Sementara itu, untuk \(\pmb{x}=\pmb{0}\), berlaku
+\[
+q(\pmb{0})=9(0)^2+4(0)^2=0.
+\]
+Dengan demikian,
+\[
+q(\pmb{0})= 0 < q (\pmb{x})
+\]
+untuk setiap \(\pmb{x}\neq\pmb{0}\). Jadi, titik asal merupakan 
+<b>minimum global yang tunggal</b> dari fungsi \(q\).
+</p>
+
+
+<p style="text-align: justify;">
+Titik asal bukan merupakan maksimum global. Sebagai contoh, jika 
+\(\pmb{x}=(1,0)'\), maka
+\[
+q((1,0)')=8>0=q((0,0)').
+\]
+Bahkan, karena \(q(t\pmb{x})=t^2q(\pmb{x})\), nilai fungsi dapat 
+menjadi sebesar mungkin dengan memilih \(|t|\) semakin besar untuk 
+suatu \(\pmb{x}\neq\pmb{0}\). Oleh karena itu, fungsi \(q\) tidak 
+mempunyai maksimum global pada \(\mathbb{R}^2\).
+
+Hasil yang telah diperoleh menunjukkan bahwa sistem koordinat 
+\((c_1,c_2)\) didefinisikan berdasarkan basis eigen ortonormal dari \(A\). 
+Perubahan koordinat tersebut dapat dinyatakan menggunakan matriks
+\[
+P=
+\begin{bmatrix}
+\frac{2}{\sqrt{5}} & \frac{1}{\sqrt{5}}\\
+-\frac{1}{\sqrt{5}} & \frac{2}{\sqrt{5}}
+\end{bmatrix}.
+\]
+Kolom-kolom matriks \(P\) adalah vektor-vektor eigen 
+\(\pmb{v}_1\) dan \(\pmb{v}_2\). Karena kedua vektor tersebut 
+ortonormal, berlaku
+\[
+P'P=PP'=I.
+\]
+Dengan kata lain, \(P\) merupakan matriks ortogonal.
+
+Hubungan antara koordinat lama dan koordinat baru diberikan oleh
+\[
+\pmb{x}=P\pmb{c},
+\qquad
+\pmb{c}=P'\pmb{x},
+\]
+dengan
+\[
+\pmb{c}=
+\begin{bmatrix}
+c_1\\
+c_2
+\end{bmatrix}.
+\]
+Selain itu, berdasarkan nilai-nilai eigen yang telah diperoleh,
+\[
+P'AP=
+\begin{bmatrix}
+9&0\\
+0&4
+\end{bmatrix}=D.
+\]
+Oleh karena itu,
+\[
+\begin{align*}
+q(\pmb{x})
+&=\pmb{x}'A\pmb{x}\\
+&=\pmb{c}'P'AP\pmb{c}\\
+&=\pmb{c}'D\pmb{c}\\
+&=9c_1^2+4c_2^2.
+\end{align*}
+\]
+Inilah salah satu manfaat penting teorema spektral: setiap bentuk kuadrat 
+yang direpresentasikan oleh matriks simetri real dapat ditransformasikan 
+ke bentuk diagonal melalui perubahan koordinat ortogonal.
+</p>
+
+<p style="text-align: justify;">
+Bentuk
+\[
+9c_1^2+4c_2^2
+\]
+lebih mudah dianalisis dibandingkan dengan bentuk aslinya,
+\[
+8x_1^2-4x_1x_2+5x_2^2.
+\]
+Pada bentuk yang telah didiagonalkan, tidak terdapat lagi suku campuran 
+\(c_1c_2\), sehingga sifat minimum atau maksimum dapat langsung 
+ditentukan dari tanda nilai-nilai eigennya.
+
+Secara umum, untuk bentuk kuadrat
+\[
+q(\pmb{x})=\pmb{x}'A\pmb{x},
+\]
+dengan \(A\) matriks simetri real, berlaku:
+<ul style="text-align: justify;">
+<li>Jika semua nilai eigen \(A\) positif, maka \(q\) definit positif 
+dan mempunyai minimum global unik di \(\pmb{x}=\pmb{0}\).</li>
+<li>Jika semua nilai eigen \(A\) negatif, maka \(q\) definit negatif 
+dan mempunyai maksimum global unik di \(\pmb{x}=\pmb{0}\).</li>
+<li>Jika terdapat nilai eigen positif dan negatif, maka \(q\) indefinit. 
+Dalam hal ini, titik asal bukan minimum maupun maksimum global.</li>
+<li>Jika semua nilai eigen tidak negatif dan setidaknya satu nilai eigen 
+bernilai nol, maka \(q\) semidefinit positif. Titik asal merupakan 
+minimum global, tetapi belum tentu merupakan minimum yang unik.</li>
+<li>Jika semua nilai eigen tidak positif dan setidaknya satu nilai eigen 
+bernilai nol, maka \(q\) semidefinit negatif. Titik asal merupakan 
+maksimum global, tetapi belum tentu merupakan maksimum yang unik.</li>
+</ul>
+Pada contoh ini, kedua nilai eigen, yaitu \(9\) dan \(4\), bernilai 
+positif. Oleh sebab itu, matriks \(A\) definit positif dan bentuk kuadrat 
+mempunyai minimum global unik di titik asal.
+
+Dua sistem koordinat yang telah dibahas, yaitu sistem koordinat standar 
+\((x_1,x_2)\) dan sistem koordinat eigen \((c_1,c_2)\), diperlihatkan 
+pada gambar berikut (klik tombol <b><mark>Gambar</mark></b>).
+</p>
+
+
 <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
 <script>
     sagecell.makeSagecell({
@@ -44427,44 +46763,256 @@ Dua sistem koordinat dari apa yang telah dibahas ini diberikan oleh Gambar
 def _():
     e1 = vector((1,0))
     e2 = vector((0,1))
+
     v1 = vector((2/sqrt(5),-1/sqrt(5)))
     v2 = vector((1/sqrt(5),2/sqrt(5)))
+
     p = text("$\\mathbf{v_2}$", (1.5,2.7),fontsize=15)
     p += text("$\\mathbf{v_1}$", (2.9,-1.5),fontsize=15)
+
     p += text("$\\mathbf{e_1}$", (1,0.27),fontsize=13,color="green")
     p += text("$\\mathbf{e_2}$", (-0.37,0.7),fontsize=13,color="green")
-    p += text("$\\mathbf{c_1}$", (0.8,-0.7),fontsize=13,color="red")
-    p += text("$\\mathbf{c_2}$", (0.63,0.7),fontsize=13,color="red")
+
+    p += text("$c_1$", (0.8,-0.7),fontsize=13,color="red")
+    p += text("$c_2$", (0.63,0.7),fontsize=13,color="red")
+
     p += plot(e1,color="green",width=3,arrowsize=2)
     p += plot(e2,color="green",width=3,arrowsize=2)
+
     p += text("$x_2$", (0.3,3), color="black",fontsize=15)
     p += plot(v1,color="red",width=3,arrowsize=2)
     p += plot(v2,color="red",width=3,arrowsize=2)
     p += text("$x_1$",(3.6,-0.25),fontsize=15,color="black")
-    p += line([(-6/sqrt(5),3/sqrt(5)),(6/sqrt(5),-3/sqrt(5))],thickness=1)
-    p += line([(-3/sqrt(5),-6/sqrt(5)),(3/sqrt(5),6/sqrt(5))],thickness=1)
+
+    p += line([(-6/sqrt(5),3/sqrt(5)),
+               (6/sqrt(5),-3/sqrt(5))],thickness=1)
+
+    p += line([(-3/sqrt(5),-6/sqrt(5)),
+               (3/sqrt(5),6/sqrt(5))],thickness=1)
+
     p.show(figsize=3.7,ymax=3)
 </script>
 </div>
 <br>
+
 <p align="justify">
-Selanjutnya dari ide yang telah dibahas disajikan lebih general sebagai berikut. Suatu fungsi dari 
-\(\mathbb{R}^n\) ke \(\mathbb{R}\) yaitu
-$$
- q((x_1,x_2,\ldots,x_n)')
-$$
- dinamakan suatu <b>bentuk kuadrat</b> bila ia adalah suatu kombinasi linear dari bentuk \(x_ix_j\) dengan \(i\) mungkin sama dengan \(j\). Suatu bentuk kuadrat dapat ditulis sebagai
-$$
- q(\pmb{x})=\langle\pmb{x},A\pmb{x}\rangle=\pmb{x'}A\pmb{x},
-$$
- untuk suatu matrik simetri \(A\) ada tunggal yang dinamakan matriks dari \(q\). Himpunan \(Q_n\) dari bentuk kuadrat
-$$ 
- q((x_1,x_2,\ldots,x_n)')
-$$
- adalah suatu ruang bagian dari ruang linear dari semua pemetaan linear dari \(\mathbb{R}^n\) ke \(\mathbb{R}\).
+Selanjutnya, gagasan yang telah dibahas pada contoh sebelumnya akan 
+digeneralisasi untuk ruang berdimensi \(n\). Secara umum, suatu fungsi 
+dari \(\mathbb{R}^n\) ke \(\mathbb{R}\), yaitu
+\[
+q((x_1,x_2,\ldots,x_n)'),
+\]
+dinamakan suatu <b>bentuk kuadrat</b> apabila fungsi tersebut merupakan 
+kombinasi linear dari suku-suku berbentuk \(x_ix_j\), dengan 
+\(i,j\in\{1,2,\ldots,n\}\). Dengan demikian, bentuk kuadrat dapat 
+dinyatakan dalam bentuk
+\[
+q(\pmb{x})=\sum_{i=1}^{n}\sum_{j=1}^{n}a_{ij}x_ix_j,
+\]
+dengan \(a_{ij}\in\mathbb{R}\) dan
+\[
+\pmb{x}=
+\begin{bmatrix}
+x_1\\
+x_2\\
+\vdots\\
+x_n
+\end{bmatrix}.
+\]
+
+Perhatikan bahwa setiap suku dalam bentuk kuadrat mempunyai derajat 
+dua. Oleh karena itu, untuk setiap \(t\in\mathbb{R}\), berlaku
+\[
+q(t\pmb{x})=t^2q(\pmb{x}).
+\]
+Sifat ini disebut <b>homogenitas berderajat dua</b>. Khususnya,
+\[
+q(\pmb{0})=0.
+\]
+Namun, sifat homogenitas tersebut tidak berarti bahwa \(q\) merupakan 
+pemetaan linear, sebab pada umumnya
+\[
+q(\pmb{x}+\pmb{y})\neq q(\pmb{x})+q(\pmb{y}).
+\]
+
+Untuk menghubungkan bentuk kuadrat dengan matriks, kita dapat 
+mengelompokkan koefisien-koefisien dari suku-suku \(x_ix_j\). 
+Setiap bentuk kuadrat dapat ditulis sebagai
+\[
+q(\pmb{x})=\langle\pmb{x},A\pmb{x}\rangle
+=\pmb{x}'A\pmb{x},
+\]
+dengan \(A\) suatu matriks simetri berukuran \(n\times n\). 
+Matriks \(A\) tersebut dinamakan <b>matriks dari bentuk kuadrat</b> \(q\).
+
+Mengapa matriks yang digunakan dapat dipilih simetri? 
+Untuk menjelaskannya, misalkan terlebih dahulu
+\[
+q(\pmb{x})=
+a_{11}x_1^2+a_{22}x_2^2+\cdots+a_{nn}x_n^2
++\sum_{i < j}b_{ij}x_ix_j.
+\]
+Matriks simetri yang bersesuaian dapat dibentuk dengan menetapkan
+\[
+a_{ii}=a_{ii},\qquad
+a_{ij}=a_{ji}=\frac{b_{ij}}{2}
+\quad (i < j).
+\]
+Dengan demikian,
+\[
+\begin{eqnarray*}
+\pmb{x}'A\pmb{x}
+&=&\sum_{i=1}^{n}a_{ii}x_i^2
++\sum_{i < j}(a_{ij}+a_{ji})x_ix_j\\
+&=&\sum_{i=1}^{n}a_{ii}x_i^2
++\sum_{i < j}b_{ij}x_ix_j\\
+&=&q(\pmb{x}).
+\end{eqnarray*}
+\]
+Jadi, setiap suku campuran \(b_{ij}x_ix_j\) direpresentasikan oleh 
+dua entri matriks yang sama, yaitu \(a_{ij}\) dan \(a_{ji}\), 
+masing-masing sebesar \(b_{ij}/2\).
+
+Lebih jauh, matriks simetri \(A\) yang merepresentasikan \(q\) 
+adalah <b>tunggal</b>. Untuk melihat hal ini, andaikan terdapat 
+dua matriks simetri \(A\) dan \(B\) yang memenuhi
+\[
+\pmb{x}'A\pmb{x}=\pmb{x}'B\pmb{x}
+\]
+untuk setiap \(\pmb{x}\in\mathbb{R}^n\). Maka
+\[
+\pmb{x}'(A-B)\pmb{x}=0
+\]
+untuk setiap \(\pmb{x}\in\mathbb{R}^n\).
+
+Misalkan \(C=A-B\). Dengan memilih \(\pmb{x}=\pmb{e}_i\), 
+dengan \(\pmb{e}_i\) vektor basis standar ke-\(i\), diperoleh
+\[
+c_{ii}=\pmb{e}_i'C\pmb{e}_i=0.
+\]
+Selanjutnya, untuk \(i\neq j\), pilih 
+\(\pmb{x}=\pmb{e}_i+\pmb{e}_j\). Karena \(C\) simetri, diperoleh
+\[
+\begin{eqnarray*}
+0&=&(\pmb{e}_i+\pmb{e}_j)'C
+(\pmb{e}_i+\pmb{e}_j)\\
+&=&c_{ii}+c_{ij}+c_{ji}+c_{jj}\\
+&=&2c_{ij}.
+\end{eqnarray*}
+\]
+Dengan demikian, \(c_{ij}=0\) untuk setiap \(i,j\), sehingga 
+\(C=O\). Akibatnya, \(A=B\). Jadi, matriks simetri yang 
+merepresentasikan suatu bentuk kuadrat adalah tunggal.
+
+Perhatikan bahwa ketunggalan tersebut berlaku apabila kita 
+membatasi matriks representasinya pada matriks simetri. Jika 
+pembatasan ini tidak dilakukan, beberapa matriks yang berbeda 
+dapat merepresentasikan bentuk kuadrat yang sama.
+
+Selanjutnya, misalkan \(Q_n\) menyatakan himpunan semua bentuk kuadrat 
+pada \(\mathbb{R}^n\). Dengan kata lain,
+\[
+Q_n=
+\left\{
+q:\mathbb{R}^n\to\mathbb{R}
+\ \middle|\
+q(\pmb{x})=\pmb{x}'A\pmb{x},
+\ A\in M_n(\mathbb{R}),\ A'=A
+\right\}.
+\]
+Himpunan \(Q_n\) merupakan suatu ruang vektor terhadap operasi 
+penjumlahan fungsi dan perkalian skalar. Untuk membuktikannya, 
+perhatikan bahwa jika \(q_1,q_2\in Q_n\), maka terdapat matriks 
+simetri \(A_1,A_2\) sedemikian sehingga
+\[
+q_1(\pmb{x})=\pmb{x}'A_1\pmb{x},
+\qquad
+q_2(\pmb{x})=\pmb{x}'A_2\pmb{x}.
+\]
+Untuk setiap \(\alpha,\beta\in\mathbb{R}\), berlaku
+\[
+\begin{eqnarray*}
+(\alpha q_1+\beta q_2)(\pmb{x})
+&=&\alpha q_1(\pmb{x})+\beta q_2(\pmb{x})\\
+&=&\alpha\pmb{x}'A_1\pmb{x}
++\beta\pmb{x}'A_2\pmb{x}\\
+&=&\pmb{x}'(\alpha A_1+\beta A_2)\pmb{x}.
+\end{eqnarray*}
+\]
+Karena \(A_1\) dan \(A_2\) simetri, matriks
+\[
+(\alpha A_1+\beta A_2)'
+=\alpha A_1'+\beta A_2'
+=\alpha A_1+\beta A_2
+\]
+juga simetri. Jadi, \(\alpha q_1+\beta q_2\in Q_n\).
+
+Selain itu, fungsi nol
+\[
+q_0(\pmb{x})=0
+\]
+merupakan anggota \(Q_n\), karena dapat direpresentasikan oleh 
+matriks nol \(O\). Dengan demikian, \(Q_n\) tertutup terhadap 
+penjumlahan dan perkalian skalar serta memuat fungsi nol. 
+Oleh karena itu, \(Q_n\) merupakan ruang vektor.
+
+Perlu diperhatikan bahwa \(Q_n\) merupakan ruang bagian dari 
+ruang semua fungsi dari \(\mathbb{R}^n\) ke \(\mathbb{R}\), 
+bukan ruang bagian dari ruang semua pemetaan linear dari 
+\(\mathbb{R}^n\) ke \(\mathbb{R}\). Hal ini karena bentuk kuadrat 
+pada umumnya tidak bersifat linear, melainkan homogen berderajat dua.
+
+Bahkan, terdapat korespondensi satu-satu antara \(Q_n\) dan 
+ruang semua matriks simetri berukuran \(n\times n\). Korespondensi 
+tersebut diberikan oleh
+\[
+A\longmapsto q_A,\qquad
+q_A(\pmb{x})=\pmb{x}'A\pmb{x}.
+\]
+Karena matriks simetri berukuran \(n\times n\) mempunyai 
+\[
+n+\frac{n(n-1)}{2}
+=\frac{n(n+1)}{2}
+\]
+entri bebas, diperoleh
+\[
+\boxed{\dim Q_n=\frac{n(n+1)}{2}.}
+\]
+
+Sebagai contoh, untuk \(n=2\), setiap bentuk kuadrat mempunyai 
+bentuk
+\[
+q(x_1,x_2)=a x_1^2+b x_1x_2+c x_2^2,
+\]
+dengan matriks simetri
+\[
+A=
+\begin{bmatrix}
+a & \frac{b}{2}\\
+\frac{b}{2} & c
+\end{bmatrix}.
+\]
+Jadi, \(\dim Q_2=3\), dengan salah satu basisnya diberikan oleh
+\[
+\left\{
+x_1^2,\ x_1x_2,\ x_2^2
+\right\}.
+\]
+Secara umum, untuk \(n=3\), bentuk kuadrat mempunyai enam 
+koefisien bebas, yaitu tiga koefisien suku kuadrat dan tiga 
+koefisien suku campuran.
+
+Dengan demikian, bentuk kuadrat dapat dipelajari melalui sifat-sifat 
+matriks simetri yang merepresentasikannya. Khususnya, nilai-nilai 
+eigen matriks tersebut dapat digunakan untuk menentukan apakah 
+suatu bentuk kuadrat definit positif, definit negatif, semidefinit, 
+atau indefinit. Sifat-sifat ini akan sangat berguna dalam pembahasan 
+optimasi, terutama ketika menentukan apakah suatu titik kritis 
+merupakan minimum lokal, maksimum lokal, atau titik pelana.
 </p>
 
 <hr class="justify">
+
 <div class="example-container">
 <div class="example-header" onclick="this.parentElement.classList.toggle('active')">
 <span id="Contoh671"><b>6.7.1. Contoh</b></span>
@@ -44472,45 +47020,459 @@ $$
 </div>
 <div class="example-box">
 <p align="justify">
- Diberikan bentuk kuadrat
-$$
- q((x_1,x_2,x_3))=9x_1^2+7x_2^2+3x_3^2-2x_1x_2+4x_1x_3-6x_2x_3.
-$$
- Dapatkan matriks dari \(q\).<br>
-<br>
-<b>Jawab</b><br>  
-Sebagaimana contoh sebelumnya, misalkan
-\(a_{i,i}\) adalah koefisien dari \(x_i^2,\)
-$$
-a_{i,j}=a_{j,i}=\frac{1}{2}\ (\mathrm{koefisien\ dari}\ x_ix_j),\ \mathrm{bila}\ i\neq j.
-$$
-Didapat
-$$
- A=\begin{bmatrix}
- 9 & -1 & 2 \\ 
- -1 & 7 & -3 \\ 
- 2 & -3 & 3
- \end{bmatrix}.
-$$
+Diberikan bentuk kuadrat
+\[
+q(x_1,x_2,x_3)
+=9x_1^2+7x_2^2+3x_3^2
+-2x_1x_2+4x_1x_3-6x_2x_3.
+\]
+Dapatkan matriks simetri dari \(q\).
+<br><br>
+
+<b>Jawab</b><br>
+
+Sebagaimana telah dibahas sebelumnya, setiap bentuk kuadrat dapat 
+dinyatakan dalam bentuk
+\[
+q(\pmb{x})=\pmb{x}'A\pmb{x},
+\]
+dengan \(A\) merupakan matriks simetri. Dalam contoh ini,
+\[
+\pmb{x}=
+\begin{bmatrix}
+x_1\\
+x_2\\
+x_3
+\end{bmatrix},
+\qquad
+A=
+\begin{bmatrix}
+a_{11}&a_{12}&a_{13}\\
+a_{21}&a_{22}&a_{23}\\
+a_{31}&a_{32}&a_{33}
+\end{bmatrix}.
+\]
+
+Karena \(A\) merupakan matriks simetri, berlaku
+\[
+a_{ij}=a_{ji}.
+\]
+Jika bentuk perkalian matriks dikembangkan, diperoleh
+\[
+\begin{eqnarray*}
+\pmb{x}'A\pmb{x}
+&=&
+\begin{bmatrix}
+x_1&x_2&x_3
+\end{bmatrix}
+\begin{bmatrix}
+a_{11}&a_{12}&a_{13}\\
+a_{12}&a_{22}&a_{23}\\
+a_{13}&a_{23}&a_{33}
+\end{bmatrix}
+\begin{bmatrix}
+x_1\\x_2\\x_3
+\end{bmatrix}\\
+&=&a_{11}x_1^2+a_{22}x_2^2+a_{33}x_3^2\\
+&&+2a_{12}x_1x_2
++2a_{13}x_1x_3
++2a_{23}x_2x_3.
+\end{eqnarray*}
+\]
+
+Perhatikan bahwa setiap suku campuran muncul sebanyak dua kali. 
+Sebagai contoh, suku \(x_1x_2\) muncul dari perkalian 
+\(a_{12}x_1x_2\) dan \(a_{21}x_2x_1\). Karena \(A\) simetri, 
+kedua koefisien tersebut sama. Oleh karena itu, koefisien suku 
+campuran dalam bentuk kuadrat merupakan dua kali entri matriks 
+yang bersesuaian.
+
+Dengan membandingkan bentuk tersebut dengan bentuk kuadrat yang 
+diberikan, diperoleh
+\[
+a_{11}=9,\qquad a_{22}=7,\qquad a_{33}=3.
+\]
+Selanjutnya, untuk koefisien suku campuran berlaku
+\[
+\begin{eqnarray*}
+2a_{12}&=&-2
+&\Longrightarrow&a_{12}=a_{21}=-1,\\
+2a_{13}&=&4
+&\Longrightarrow&a_{13}=a_{31}=2,\\
+2a_{23}&=&-6
+&\Longrightarrow&a_{23}=a_{32}=-3.
+\end{eqnarray*}
+\]
+
+Secara umum, aturan yang digunakan adalah
+\[
+a_{ii}=\text{koefisien }x_i^2
+\]
+dan
+\[
+a_{ij}=a_{ji}
+=\frac{1}{2}\big(\text{koefisien }x_ix_j\big),
+\qquad i\neq j.
+\]
+
+Dengan demikian, matriks simetri yang merepresentasikan bentuk kuadrat 
+tersebut adalah
+\[
+\boxed{
+A=
+\begin{bmatrix}
+9&-1&2\\
+-1&7&-3\\
+2&-3&3
+\end{bmatrix}.
+}
+\]
+
+Untuk memeriksa kebenaran hasil tersebut, kita dapat mengalikan 
+matriks secara langsung:
+\[
+\begin{eqnarray*}
+\pmb{x}'A\pmb{x}
+&=&
+\begin{bmatrix}
+x_1&x_2&x_3
+\end{bmatrix}
+\begin{bmatrix}
+9&-1&2\\
+-1&7&-3\\
+2&-3&3
+\end{bmatrix}
+\begin{bmatrix}
+x_1\\x_2\\x_3
+\end{bmatrix}\\
+&=&
+9x_1^2+7x_2^2+3x_3^2\\
+&&-x_1x_2-x_2x_1\\
+&&+2x_1x_3+2x_3x_1\\
+&&-3x_2x_3-3x_3x_2\\
+&=&9x_1^2+7x_2^2+3x_3^2\\
+&&-2x_1x_2+4x_1x_3-6x_2x_3\\
+&=&q(x_1,x_2,x_3).
+\end{eqnarray*}
+\]
+Jadi, matriks \(A\) yang diperoleh memang merepresentasikan 
+bentuk kuadrat yang diberikan.
+
+Perlu diperhatikan bahwa pembagian koefisien suku campuran dengan 
+dua merupakan konsekuensi dari simetri matriks, bukan suatu aturan 
+yang berlaku tanpa alasan. Jika matriks tidak diwajibkan simetri, 
+representasi matriks dari suatu bentuk kuadrat tidak harus tunggal. 
+Namun, dengan mensyaratkan matriks simetri, matriks representasinya 
+menjadi tunggal sebagaimana telah dibuktikan sebelumnya.
 </p>
 </div>
 </div>
 
 <p align="justify">
-Pembahasan yang telah dibuat pada <b><mark>Contoh 6.7.1.</mark></b> bentuk kuadrat dapat digeneralisasi sebagai berikut.<br>
-<br> 
-Diberikan suatu bentuk kuadrat \(q(\pmb{x})=\pmb{x'}A\pmb{x}\), dengan matriks \(A\) berukuran \(n\times n\). Misalkan \(\mathcal{B}\) adalah suatu basis-eigen orthonormal yang bersesuaian dengan nilai-eigen \(\lambda_1,\lambda_2\ldots,\lambda_n\). Maka
-$$
- q(\pmb{x})=\lambda_1c_1^2+\lambda_2c_2^2+\cdots +\lambda_nc_n^2,
-$$
-dengan \(c_i\) adalah koordinat-koordinat dari \(\pmb{x}\) relatif terhadap basis \(\mathcal{B}\).  Dalam pengkajian suatu bentuk kuadrat \(q\) sering tertarik untuk menentukan apakah \(q(\pmb{x}) > 0\) untuk semua \(\pmb{x}\neq\pmb{0}\). Dalam konteks ini dikenalkan terminologi berikut.<br>
-<br> 
-Misalkan suatu bentuk kuadrat 
-$$
- q(\pmb{x})=\pmb{x'}A\pmb{x}, 
-$$
-dengan \(A\) matriks simetri berukuran \(n\times n\), maka \(A\) dinamakan <b>definit positip</b> bila \(q(\pmb{x})\) positip untuk semua \(\pmb{x}\in\mathbb{R}^n\) dengan \(\pmb{x}\neq\pmb{0}\) dan dinamakan
-<b>semidefinit positip</b> bila \(q(\pmb{x})\geq 0\) untuk semua \(\pmb{x}\in\mathbb{R}^n\). Definit negatip dan semedefinit negatip didefinisikan secara analogi. Bila \(q\) mempunyai nilai positip dan juga nilai negatip, maka \(A\) dinamakan <b>takdefinit</b>.<br>
+Pembahasan yang telah dibuat pada <b><mark>Contoh 6.7.1.</mark></b> 
+mengenai representasi matriks dari suatu bentuk kuadrat dapat 
+digeneralisasi untuk ruang berdimensi \(n\) sebagai berikut.
+<br>
+Diberikan suatu bentuk kuadrat
+\[
+q(\pmb{x})=\pmb{x}'A\pmb{x},
+\]
+dengan \(A\) merupakan matriks simetri berukuran \(n\times n\). 
+Berdasarkan teorema spektral, matriks simetri real \(A\) mempunyai 
+suatu basis eigen ortonormal
+\[
+\mathcal{B}=\{\pmb{v}_1,\pmb{v}_2,\ldots,\pmb{v}_n\}
+\]
+yang bersesuaian dengan nilai-nilai eigen real
+\[
+\lambda_1,\lambda_2,\ldots,\lambda_n.
+\]
+Dengan demikian, berlaku
+\[
+A\pmb{v}_i=\lambda_i\pmb{v}_i,
+\qquad i=1,2,\ldots,n.
+\]
+</p>
+<p align="justify">
+Karena \(\mathcal{B}\) merupakan basis dari \(\mathbb{R}^n\), 
+setiap vektor \(\pmb{x}\in\mathbb{R}^n\) dapat dinyatakan secara tunggal 
+sebagai kombinasi linear
+\[
+\pmb{x}=c_1\pmb{v}_1+c_2\pmb{v}_2+\cdots+c_n\pmb{v}_n,
+\]
+dengan \(c_1,c_2,\ldots,c_n\in\mathbb{R}\) merupakan koordinat-koordinat 
+dari \(\pmb{x}\) relatif terhadap basis \(\mathcal{B}\).
+<br>
+Karena basis tersebut ortonormal, koefisien-koefisiennya dapat diperoleh 
+dengan menggunakan hasil kali dalam, yaitu
+\[
+c_i=\langle\pmb{v}_i,\pmb{x}\rangle
+=\pmb{v}_i'\pmb{x},
+\qquad i=1,2,\ldots,n.
+\]
+</p>
+<p align="justify">
+Selanjutnya, dengan menggunakan sifat nilai eigen dan ortonormalitas 
+vektor-vektor eigen, diperoleh
+\[
+\begin{eqnarray*}
+q(\pmb{x})
+&=&\pmb{x}'A\pmb{x}\\
+&=&
+\left(\sum_{i=1}^{n}c_i\pmb{v}_i\right)'
+A\left(\sum_{j=1}^{n}c_j\pmb{v}_j\right)\\
+&=&
+\sum_{i=1}^{n}\sum_{j=1}^{n}
+c_ic_j\pmb{v}_i'A\pmb{v}_j\\
+&=&
+\sum_{i=1}^{n}\sum_{j=1}^{n}
+c_ic_j\lambda_j\pmb{v}_i'\pmb{v}_j.
+\end{eqnarray*}
+\]
+Karena vektor-vektor dalam basis \(\mathcal{B}\) saling ortonormal,
+\[
+\pmb{v}_i'\pmb{v}_j=
+\begin{cases}
+1,&i=j,\\
+0,&i\neq j,
+\end{cases}
+\]
+maka semua suku dengan \(i\neq j\) bernilai nol. Akibatnya,
+\[
+\boxed{
+q(\pmb{x})=
+\lambda_1c_1^2+\lambda_2c_2^2+\cdots+\lambda_nc_n^2.
+}
+\]
+</p>
+<p align="justify">
+Dengan demikian, melalui perubahan koordinat ortogonal dari sistem 
+koordinat standar \((x_1,x_2,\ldots,x_n)\) ke sistem koordinat eigen 
+\((c_1,c_2,\ldots,c_n)\), bentuk kuadrat dapat dinyatakan dalam bentuk 
+diagonal. Perubahan koordinat ini menghilangkan seluruh suku campuran 
+yang terdapat pada bentuk kuadrat semula.
+<br>
+Secara matriks, jika
+\[
+P=
+\begin{bmatrix}
+\pmb{v}_1&\pmb{v}_2&\cdots&\pmb{v}_n
+\end{bmatrix},
+\]
+maka \(P\) merupakan matriks ortogonal, sehingga
+\[
+P'P=PP'=I.
+\]
+Dengan menetapkan
+\[
+D=
+\begin{bmatrix}
+\lambda_1&0&\cdots&0\\
+0&\lambda_2&\cdots&0\\
+\vdots&\vdots&\ddots&\vdots\\
+0&0&\cdots&\lambda_n
+\end{bmatrix},
+\]
+berlaku
+\[
+P'AP=D.
+\]
+Jika \(\pmb{c}=P'\pmb{x}\), maka
+\[
+\pmb{x}=P\pmb{c}
+\]
+dan
+\[
+\begin{eqnarray*}
+q(\pmb{x})
+&=&\pmb{x}'A\pmb{x}\\
+&=&\pmb{c}'P'AP\pmb{c}\\
+&=&\pmb{c}'D\pmb{c}\\
+&=&\sum_{i=1}^{n}\lambda_i c_i^2.
+\end{eqnarray*}
+\]
+Hasil ini menunjukkan bahwa sifat suatu bentuk kuadrat dapat 
+dipelajari melalui tanda nilai-nilai eigen matriks simetri yang 
+merepresentasikannya.
+</p>
+<p align="justify">
+Dalam pengkajian suatu bentuk kuadrat \(q\), sering kali kita tertarik 
+untuk menentukan apakah \(q(\pmb{x})>0\) untuk semua 
+\(\pmb{x}\neq\pmb{0}\), atau apakah \(q(\pmb{x})\geq 0\) untuk semua 
+\(\pmb{x}\in\mathbb{R}^n\). Pertanyaan tersebut berkaitan dengan 
+sifat definiteness dari bentuk kuadrat. Dalam konteks ini, dikenalkan 
+terminologi berikut.
+<br>
+Misalkan suatu bentuk kuadrat
+\[
+q(\pmb{x})=\pmb{x}'A\pmb{x},
+\]
+dengan \(A\) merupakan matriks simetri berukuran \(n\times n\). 
+Maka \(A\), atau bentuk kuadrat \(q\) yang direpresentasikannya, 
+dinamakan:
+</p>
+<ul align="justify">
+<li>
+<b>Definit positif (positive definite)</b> apabila
+\[
+q(\pmb{x})>0
+\]
+untuk setiap \(\pmb{x}\in\mathbb{R}^n\) dengan 
+\(\pmb{x}\neq\pmb{0}\).
+Dengan kata lain, bentuk kuadrat selalu bernilai positif, kecuali 
+di titik asal yang nilainya nol.
+</li>
+
+<li>
+<b>Semidefinit positif (positive semidefinite)</b> apabila
+\[
+q(\pmb{x})\geq 0
+\]
+untuk setiap \(\pmb{x}\in\mathbb{R}^n\).
+Dalam hal ini, bentuk kuadrat tidak pernah bernilai negatif, 
+tetapi dapat bernilai nol pada suatu vektor tak nol.
+</li>
+
+<li>
+<b>Definit negatif (negative definite)</b> apabila
+\[
+q(\pmb{x})<0
+\]
+untuk setiap \(\pmb{x}\in\mathbb{R}^n\) dengan 
+\(\pmb{x}\neq\pmb{0}\).
+</li>
+
+<li>
+<b>Semidefinit negatif (negative semidefinite)</b> apabila
+\[
+q(\pmb{x})\leq 0
+\]
+untuk setiap \(\pmb{x}\in\mathbb{R}^n\).
+</li>
+
+<li>
+<b>Takdefinit (indefinite)</b> apabila terdapat 
+\(\pmb{x},\pmb{y}\in\mathbb{R}^n\) sedemikian sehingga
+\[
+q(\pmb{x})>0
+\qquad\text{dan}\qquad
+q(\pmb{y})<0.
+\]
+Dengan demikian, bentuk kuadrat dapat menghasilkan nilai positif 
+maupun negatif.
+</li>
+</ul>
+<p align="justify">
+Perlu diperhatikan bahwa bentuk kuadrat yang semidefinit positif 
+tidak harus definit positif. Perbedaannya terletak pada kemungkinan 
+adanya vektor tak nol yang menghasilkan nilai nol. Demikian pula, 
+bentuk kuadrat semidefinit negatif tidak harus definit negatif.
+<br>
+Berdasarkan bentuk diagonal
+\[
+q(\pmb{x})=\sum_{i=1}^{n}\lambda_i c_i^2,
+\]
+kita dapat menentukan definiteness suatu bentuk kuadrat hanya dengan 
+memeriksa tanda nilai-nilai eigennya. Hal ini menghasilkan kriteria 
+berikut:
+</p>
+<ul align="justify">
+<li>
+Jika semua nilai eigen positif, yaitu
+\[
+\lambda_i>0,\qquad i=1,2,\ldots,n,
+\]
+maka \(q\) definit positif.
+</li>
+
+<li>
+Jika semua nilai eigen tidak negatif, yaitu
+\[
+\lambda_i\geq 0,\qquad i=1,2,\ldots,n,
+\]
+dan setidaknya satu nilai eigen bernilai nol, maka \(q\) semidefinit 
+positif, tetapi tidak definit positif.
+</li>
+
+<li>
+Jika semua nilai eigen negatif, yaitu
+\[
+\lambda_i<0,\qquad i=1,2,\ldots,n,
+\]
+maka \(q\) definit negatif.
+</li>
+
+<li>
+Jika semua nilai eigen tidak positif, yaitu
+\[
+\lambda_i\leq 0,\qquad i=1,2,\ldots,n,
+\]
+dan setidaknya satu nilai eigen bernilai nol, maka \(q\) semidefinit 
+negatif, tetapi tidak definit negatif.
+</li>
+
+<li>
+Jika terdapat setidaknya satu nilai eigen positif dan satu nilai 
+eigen negatif, maka \(q\) takdefinit.
+</li>
+</ul>
+<p align="justify">
+Untuk memahami kriteria tersebut, perhatikan bahwa setiap suku 
+\(c_i^2\) selalu tidak negatif. Oleh karena itu, tanda dari 
+\(\lambda_i c_i^2\) ditentukan oleh tanda \(\lambda_i\). 
+Jika semua nilai eigen positif, jumlahnya akan positif untuk setiap 
+vektor koordinat \(\pmb{c}\neq\pmb{0}\). Sebaliknya, jika terdapat 
+nilai eigen positif dan negatif, kita dapat memilih koordinat 
+yang hanya mempunyai satu komponen tak nol pada arah eigen yang 
+bersesuaian. Pilihan tersebut menghasilkan nilai bentuk kuadrat 
+yang positif maupun negatif.
+<br>
+Dengan demikian, diperoleh hubungan penting antara nilai eigen 
+dan definiteness sebagai berikut:
+\[
+\begin{array}{c|c}
+\text{Sifat bentuk kuadrat}&\text{Tanda nilai eigen}\\
+\hline
+\text{Definit positif}&\text{Semua positif}\\
+\text{Semidefinit positif}&\text{Semua tidak negatif}\\
+\text{Definit negatif}&\text{Semua negatif}\\
+\text{Semidefinit negatif}&\text{Semua tidak positif}\\
+\text{Takdefinit}&\text{Ada yang positif dan negatif}
+\end{array}
+\]
+</p>
+<p align="justify">
+Perlu diperhatikan bahwa untuk kasus semidefinit positif dan 
+semidefinit negatif, apabila semua nilai eigen bernilai nol, 
+maka \(A=O\) dan \(q\) merupakan bentuk kuadrat nol. 
+Bentuk kuadrat nol sekaligus semidefinit positif dan semidefinit 
+negatif, tetapi bukan definit positif maupun definit negatif.
+<br>
+Sifat definiteness ini mempunyai hubungan langsung dengan masalah 
+optimasi. Misalnya, jika suatu fungsi kuadrat
+\[
+q(\pmb{x})=\pmb{x}'A\pmb{x}
+\]
+mempunyai matriks simetri definit positif, maka
+\[
+q(\pmb{0})=0 < q(\pmb{x})
+\]
+untuk setiap \(\pmb{x}\neq\pmb{0}\). Dengan demikian, titik asal 
+merupakan minimum global yang unik. Sebaliknya, jika \(A\) definit 
+negatif, titik asal merupakan maksimum global yang unik.
+<br>
+Jika \(A\) semidefinit positif, titik asal tetap merupakan minimum 
+global, tetapi minimum tersebut belum tentu unik. Jika \(A\) 
+semidefinit negatif, titik asal merupakan maksimum global, tetapi 
+belum tentu unik. Sementara itu, apabila \(A\) takdefinit, titik 
+asal bukan merupakan minimum maupun maksimum lokal, karena 
+terdapat arah yang menghasilkan nilai positif dan arah lain yang 
+menghasilkan nilai negatif.
+<br>
+Dengan demikian, teorema spektral tidak hanya menyederhanakan 
+representasi bentuk kuadrat, tetapi juga memberikan cara sistematis 
+untuk mengkaji sifat positif, negatif, dan perilaku optimasi suatu 
+bentuk kuadrat.
 </p>
 
 <section class="theorem-section">
@@ -44553,89 +47515,392 @@ dengan \(\lambda_i\) adalah nilai-eigen dari \(A\).
 <span class="example-arrow">▼</span>
 </div>
 <div class="example-box">
+
 <p align="justify">
 Diberikan suatu transformasi linear \(L(\pmb{x})=A\pmb{x}\) dengan matriks
-$$	
+\[
 A=\begin{bmatrix}6 & 2 \\ -7 & 6\end{bmatrix}.
-$$
+\]
 
 (a) Dapatkan suatu basis orthonormal \(\pmb{v_1,v_2}\) di \(\mathbb{R}^2\) sedemikian hingga \(L(\pmb{v_1})\) dan \(L(\pmb{v_2})\) orthogonal.<br>
 
-(b) Tunjukkan bahwa image dari lingkaran satuan oleh transformasi \(L\) dijadikan ellips. Dapatkan sumbu-sumbu ellips dalam nilai-eigen matriks \(A'A\).<br>
-<br>	
+(b) Tunjukkan bahwa image dari lingkaran satuan oleh transformasi \(L\) merupakan suatu ellips. Dapatkan panjang sumbu-sumbu ellips berdasarkan nilai-eigen matriks \(A'A\).
+<br><br>
+
 <b>Jawab</b>
+<br><br>
+
+<b>(a) Menentukan basis orthonormal.</b>
+
 <br>
-(a) Menggunakan ide contoh pertama, basis-eigen orthonormal dari \(A'A\) diperoleh sebagai berikut.            
-$$
-A'A=\begin{bmatrix}
-6 & -7 \\ 
+Ide utama dalam menyelesaikan persoalan ini adalah menggunakan matriks \(A'A\), dengan \(A'\) menyatakan transpose dari matriks \(A\). Matriks \(A'A\) merupakan matriks simetris, sehingga berdasarkan teorema spektral, matriks tersebut mempunyai basis eigen orthonormal.
+
+Lebih lanjut, untuk setiap dua vektor \(\pmb{u},\pmb{v}\in\mathbb{R}^2\), berlaku
+\[
+L(\pmb{u})'L(\pmb{v})
+=(A\pmb{u})'(A\pmb{v})
+=\pmb{u}'A'A\pmb{v}.
+\]
+Oleh karena itu, apabila \(\pmb{v_1}\) dan \(\pmb{v_2}\) merupakan vektor-vektor eigen orthonormal dari \(A'A\) yang bersesuaian dengan nilai-eigen berbeda, maka
+\[
+\pmb{v_1}'A'A\pmb{v_2}
+=\lambda_2\pmb{v_1}'\pmb{v_2}=0.
+\]
+Akibatnya,
+\[
+L(\pmb{v_1})'L(\pmb{v_2})=0.
+\]
+Dengan demikian, image kedua vektor tersebut juga saling orthogonal.
+
+<br>
+Pertama, kita hitung matriks \(A'A\):
+\[
+\begin{aligned}
+A'A
+&=
+\begin{bmatrix}
+6 & -7\\
 2 & 6
-\end{bmatrix}\begin{bmatrix}
-6 & -7 \\ 
-2 & 6
-\end{bmatrix}=\begin{bmatrix}
-85 & -30 \\ 
+\end{bmatrix}
+\begin{bmatrix}
+6 & 2\\
+-7 & 6
+\end{bmatrix}\\[2mm]
+&=
+\begin{bmatrix}
+85 & -30\\
 -30 & 40
 \end{bmatrix}.
-$$
+\end{aligned}
+\]
+
 Polinomial karakteristik dari \(A'A\) adalah
-$$
-p(\lambda)=\lambda^2-125\lambda+2500=(\lambda-100)(\lambda-25),
-$$
-jadi nilai-eigen dari \(A\) adalah \(\lambda_1=100\) dan \(\lambda_2=25\) dan vektor-eigen yang bersesuaian adalah           
-$$
-\pmb{x_1}=\begin{bmatrix}
-2 \\ 
--1
-\end{bmatrix}\ \ \mathrm{dan}\ \ \pmb{x_2}=\begin{bmatrix}
-1 \\ 
-2
+\[
+\begin{aligned}
+p(\lambda)
+&=\det(\lambda I-A'A)\\
+&=\begin{vmatrix}
+\lambda-85 & 30\\
+30 & \lambda-40
+\end{vmatrix}\\
+&=(\lambda-85)(\lambda-40)-900\\
+&=\lambda^2-125\lambda+2500\\
+&=(\lambda-100)(\lambda-25).
+\end{aligned}
+\]
+
+Jadi, nilai-eigen matriks \(A'A\) adalah
+\[
+\boxed{\lambda_1=100,\qquad \lambda_2=25.}
+\]
+
+Selanjutnya, untuk \(\lambda_1=100\), vektor eigen diperoleh dari
+\[
+(A'A-100I)\pmb{x}=\pmb{0},
+\]
+yaitu
+\[
+\begin{bmatrix}
+-15 & -30\\
+-30 & -60
+\end{bmatrix}
+\begin{bmatrix}
+x_1\\x_2
+\end{bmatrix}
+=\begin{bmatrix}0\\0\end{bmatrix}.
+\]
+Dari persamaan tersebut diperoleh \(x_1=-2x_2\). Dengan memilih \(x_2=-1\), kita dapat mengambil
+\[
+\pmb{x_1}=
+\begin{bmatrix}
+2\\-1
 \end{bmatrix}.
-$$
-Penormalan dari \(\pmb{x_1}\) dan \(\pmb{x_2}\) didapat
-$$
-\pmb{v_1}=\begin{bmatrix}
-\frac{2}{\sqrt{5}} \\ 
+\]
+
+Untuk \(\lambda_2=25\), diperoleh
+\[
+(A'A-25I)\pmb{x}=\pmb{0},
+\]
+yaitu
+\[
+\begin{bmatrix}
+60 & -30\\
+-30 & 15
+\end{bmatrix}
+\begin{bmatrix}
+x_1\\x_2
+\end{bmatrix}
+=\begin{bmatrix}0\\0\end{bmatrix}.
+\]
+Dari persamaan tersebut diperoleh \(x_2=2x_1\). Dengan memilih \(x_1=1\), kita dapat mengambil
+\[
+\pmb{x_2}=
+\begin{bmatrix}
+1\\2
+\end{bmatrix}.
+\]
+
+Perhatikan bahwa kedua vektor eigen tersebut saling orthogonal karena
+\[
+\pmb{x_1}'\pmb{x_2}
+=
+\begin{bmatrix}2&-1\end{bmatrix}
+\begin{bmatrix}1\\2\end{bmatrix}
+=2-2=0.
+\]
+
+Selanjutnya, panjang kedua vektor eigen adalah
+\[
+\|\pmb{x_1}\|=\sqrt{2^2+(-1)^2}=\sqrt{5}
+\]
+dan
+\[
+\|\pmb{x_2}\|=\sqrt{1^2+2^2}=\sqrt{5}.
+\]
+
+Dengan melakukan normalisasi, diperoleh basis orthonormal
+\[
+\boxed{
+\pmb{v_1}=
+\begin{bmatrix}
+\frac{2}{\sqrt{5}}\\[1mm]
 -\frac{1}{\sqrt{5}}
-\end{bmatrix}\ \ \mathrm{dan}\ \ \pmb{v_2}=\begin{bmatrix}
-\frac{1}{\sqrt{5}} \\ 
+\end{bmatrix},
+\qquad
+\pmb{v_2}=
+\begin{bmatrix}
+\frac{1}{\sqrt{5}}\\[1mm]
 \frac{2}{\sqrt{5}}
 \end{bmatrix}.
-$$
-(b) Lingkaran dalam bentuk parameter vektor adalah
-$$
-\pmb{x}=\cos(t)\pmb{v_1}+\sin(t)\pmb{v_2},\ 0\leq t\leq 2\pi,
-$$
-dan image dari lingkaran ini adalah ellips
-$$
-L(\pmb{x})=\cos(t)L(\pmb{v_1})+\sin(t)L(\pmb{v_2}),\ 0\leq t\leq 2\pi
-$$
-dengan sumbu-sumbu adalah
-$$\|L(\pmb{v_1})\|^2=(A\pmb{v_1})'(A\pmb{v_1})=\pmb{v_1'}(A'A)\pmb{v_1}=\pmb{v_1'}(\lambda_1\pmb{v_1})=\lambda_1(\pmb{v_1'v_1})=\lambda_1\ ,
-$$
-$$
-\|L(\pmb{v_2})\|^2=(A\pmb{v_2})'(A\pmb{v_2})=\pmb{v_2'}(A'A)\pmb{v_2}=\pmb{v_2'}(\lambda_2\pmb{v_2})=\lambda_2(\pmb{v_2'v_2})=\lambda_2.
-$$ 
-Jadi 
-$$
-\|L(\pmb{v_1})\|=\sqrt{\lambda_1}=\sqrt{100}=10
-$$ 
-dan 
-$$
-\|L(\pmb{v_2})\|=\sqrt{\lambda_2}=\sqrt{25}=5.
-$$ 
-Gambar \(L(\mathbf{x})=A\mathbf{x}\) adalah  lingkaran satuan \(\pmb{x}\) dan image \(L(\pmb{x})=A\pmb{x}\) 
-dari pembahasan (b) sebagaimana diberikan oleh Gambar berikut (klik tombol <b><mark>Gambar</mark></b>). 
+}
+\]
+
+Jadi, \(\mathcal{B}=\{\pmb{v_1},\pmb{v_2}\}\) merupakan basis orthonormal di \(\mathbb{R}^2\) yang dicari.
+
+Untuk memperjelas sifat orthogonal dari image kedua vektor tersebut, kita dapat menghitungnya secara langsung:
+\[
+\begin{aligned}
+L(\pmb{v_1})
+&=A\pmb{v_1}\\
+&=
+\begin{bmatrix}6&2\\-7&6\end{bmatrix}
+\begin{bmatrix}
+\frac{2}{\sqrt{5}}\\[1mm]
+-\frac{1}{\sqrt{5}}
+\end{bmatrix}\\
+&=
+\begin{bmatrix}
+\frac{10}{\sqrt{5}}\\[1mm]
+-\frac{20}{\sqrt{5}}
+\end{bmatrix}
+=
+\begin{bmatrix}
+2\sqrt{5}\\-4\sqrt{5}
+\end{bmatrix}.
+\end{aligned}
+\]
+Demikian pula,
+\[
+\begin{aligned}
+L(\pmb{v_2})
+&=A\pmb{v_2}\\
+&=
+\begin{bmatrix}6&2\\-7&6\end{bmatrix}
+\begin{bmatrix}
+\frac{1}{\sqrt{5}}\\[1mm]
+\frac{2}{\sqrt{5}}
+\end{bmatrix}\\
+&=
+\begin{bmatrix}
+\frac{10}{\sqrt{5}}\\[1mm]
+\frac{5}{\sqrt{5}}
+\end{bmatrix}
+=
+\begin{bmatrix}
+2\sqrt{5}\\\sqrt{5}
+\end{bmatrix}.
+\end{aligned}
+\]
+
+Hasil kali dalam kedua vektor tersebut adalah
+\[
+\begin{aligned}
+L(\pmb{v_1})'L(\pmb{v_2})
+&=(2\sqrt{5})(2\sqrt{5})
++(-4\sqrt{5})(\sqrt{5})\\
+&=20-20\\
+&=0.
+\end{aligned}
+\]
+Dengan demikian,
+\[
+\boxed{L(\pmb{v_1})\perp L(\pmb{v_2}).}
+\]
+
+<br><br>
+
+<b>(b) Image lingkaran satuan merupakan ellips.</b>
+
+<br>
+Lingkaran satuan di \(\mathbb{R}^2\) dapat dinyatakan sebagai
+\[
+\|\pmb{x}\|=1
+\]
+atau, secara ekuivalen,
+\[
+x_1^2+x_2^2=1.
+\]
+
+Karena \(\mathcal{B}=\{\pmb{v_1},\pmb{v_2}\}\) merupakan basis orthonormal, setiap vektor \(\pmb{x}\) pada lingkaran satuan dapat dinyatakan dalam bentuk
+\[
+\boxed{
+\pmb{x}=\cos(t)\pmb{v_1}
++\sin(t)\pmb{v_2},
+\qquad 0\leq t\leq 2\pi.
+}
+\]
+Bentuk tersebut memenuhi \(\|\pmb{x}\|=1\), sebab
+\[
+\begin{aligned}
+\|\pmb{x}\|^2
+&=(\cos(t)\pmb{v_1}+\sin(t)\pmb{v_2})'
+(\cos(t)\pmb{v_1}+\sin(t)\pmb{v_2})\\
+&=\cos^2(t)+\sin^2(t)\\
+&=1.
+\end{aligned}
+\]
+
+Selanjutnya, dengan menggunakan linearitas transformasi \(L\), image lingkaran satuan tersebut adalah
+\[
+\begin{aligned}
+L(\pmb{x})
+&=A\pmb{x}\\
+&=A(\cos(t)\pmb{v_1}+\sin(t)\pmb{v_2})\\
+&=\cos(t)L(\pmb{v_1})
++\sin(t)L(\pmb{v_2}),
+\end{aligned}
+\]
+dengan \(0\leq t\leq 2\pi\).
+
+Jadi, kita memperoleh parametrik image lingkaran satuan:
+\[
+\boxed{
+\pmb{y}(t)=
+\cos(t)L(\pmb{v_1})
++\sin(t)L(\pmb{v_2}),
+\qquad 0\leq t\leq 2\pi.
+}
+\]
+
+Untuk menunjukkan bahwa kurva tersebut merupakan ellips, perhatikan bahwa kedua vektor \(L(\pmb{v_1})\) dan \(L(\pmb{v_2})\) saling orthogonal. Dengan demikian, keduanya dapat menjadi arah sumbu-sumbu ellips. Panjang masing-masing sumbu setengah (semi-axis) ditentukan oleh norma kedua vektor tersebut.
+
+Secara umum, untuk \(i=1,2\), karena \(\pmb{v_i}\) merupakan vektor eigen dari \(A'A\), berlaku
+\[
+A'A\pmb{v_i}=\lambda_i\pmb{v_i}.
+\]
+Oleh karena itu,
+\[
+\begin{aligned}
+\|L(\pmb{v_i})\|^2
+&=(A\pmb{v_i})'(A\pmb{v_i})\\
+&=\pmb{v_i}'A'A\pmb{v_i}\\
+&=\pmb{v_i}'(\lambda_i\pmb{v_i})\\
+&=\lambda_i(\pmb{v_i}'\pmb{v_i})\\
+&=\lambda_i,
+\end{aligned}
+\]
+karena \(\|\pmb{v_i}\|=1\).
+
+Dengan demikian, panjang semi-axis yang bersesuaian dengan \(\pmb{v_i}\) adalah
+\[
+\boxed{\|L(\pmb{v_i})\|=\sqrt{\lambda_i}.}
+\]
+
+Untuk contoh ini, diperoleh
+\[
+\begin{aligned}
+\|L(\pmb{v_1})\|
+&=\sqrt{\lambda_1}
+=\sqrt{100}=10,\\
+\|L(\pmb{v_2})\|
+&=\sqrt{\lambda_2}
+=\sqrt{25}=5.
+\end{aligned}
+\]
+
+Jadi, panjang kedua semi-axis ellips adalah \(10\) dan \(5\). Dengan kata lain, panjang sumbu utama ellips adalah \(20\), sedangkan panjang sumbu minornya adalah \(10\).
+
+Arah kedua sumbu tersebut diberikan oleh vektor \(L(\pmb{v_1})\) dan \(L(\pmb{v_2})\). Jika dinormalisasi, arah satuan sumbu-sumbu ellips adalah
+\[
+\begin{aligned}
+\pmb{u_1}
+&=\frac{L(\pmb{v_1})}{10}
+=\begin{bmatrix}
+\frac{1}{\sqrt{5}}\\[1mm]
+-\frac{2}{\sqrt{5}}
+\end{bmatrix},\\[3mm]
+\pmb{u_2}
+&=\frac{L(\pmb{v_2})}{5}
+=\begin{bmatrix}
+\frac{2}{\sqrt{5}}\\[1mm]
+\frac{1}{\sqrt{5}}
+\end{bmatrix}.
+\end{aligned}
+\]
+Kedua vektor tersebut juga merupakan basis orthonormal di \(\mathbb{R}^2\).
+
+Dengan demikian, persamaan parametrik ellips dapat ditulis kembali sebagai
+\[
+\boxed{
+\pmb{y}(t)=10\cos(t)\pmb{u_1}
++5\sin(t)\pmb{u_2}.
+}
+\]
+
+Jika koordinat \(\pmb{y}\) dinyatakan terhadap basis orthonormal \(\{\pmb{u_1},\pmb{u_2}\}\), persamaan ellips menjadi
+\[
+\boxed{
+\frac{y_1^2}{100}+\frac{y_2^2}{25}=1.
+}
+\]
+Persamaan ini memperlihatkan secara langsung bahwa image lingkaran satuan adalah ellips dengan semi-axis \(10\) dan \(5\).
+
+<br>
+<b>Kesimpulan.</b>
+
+<br>
+Contoh ini memperlihatkan bahwa transformasi linear tidak selalu mempertahankan bentuk geometris suatu bangun. Dalam hal ini, lingkaran satuan ditransformasikan menjadi ellips. Matriks \(A'A\) memberikan informasi mengenai perubahan panjang dan orthogonalitas melalui nilai-eigen dan vektor-eigennya.
+
+Secara khusus, untuk matriks simetris \(A'A\):
+<ul align="justify">
+<li>Vektor-vektor eigen orthonormal dari \(A'A\) menentukan arah pada domain yang image-nya saling orthogonal.</li>
+<li>Akar kuadrat nilai-eigen \(A'A\) menentukan panjang semi-axis ellips.</li>
+<li>Vektor \(A\pmb{v_i}\) menentukan arah sumbu ellips pada ruang hasil (codomain).</li>
+</ul>
+
+Dalam contoh ini, nilai-eigen \(100\) dan \(25\) menghasilkan semi-axis masing-masing \(10\) dan \(5\). Karena kedua nilai-eigen positif, kedua sumbu ellips mempunyai panjang tak nol. Hal ini juga sesuai dengan fakta bahwa
+\[
+\det(A)=6(6)-2(-7)=50\neq0,
+\]
+sehingga \(A\) invertibel dan image lingkaran satuan merupakan ellips yang tidak degenerat.
+
+<br>
+<b>Gambar.</b>
+
+<br>
+Gambar berikut memperlihatkan lingkaran satuan (berwarna hijau) beserta image-nya berupa ellips (berwarna merah). Vektor \(\pmb{v_1}\) dan \(\pmb{v_2}\) menunjukkan basis orthonormal pada domain, sedangkan \(L(\pmb{v_1})\) dan \(L(\pmb{v_2})\) menunjukkan arah serta panjang semi-axis ellips pada codomain. Klik tombol <b><mark>Gambar</mark></b> untuk menampilkan visualisasinya.
 </p>
+
 <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
 <script>
     sagecell.makeSagecell({
         inputLocation: "#GbBenKuad1",
-        template: sagecell.templates.minimal,    
+        template: sagecell.templates.minimal,
         evalButtonText: "Gambar",
         languages: ['sage','python']
     });
 </script>
+
 <div id="GbBenKuad1">
 <script type="text/x-sage">
 @interact
@@ -44643,24 +47908,55 @@ def _():
     v1 = vector([2/sqrt(5),-1/sqrt(5)])
     v2 = vector([1/sqrt(5), 2/sqrt(5)])
     A = matrix([[6,2],[-7,6]])
+
     Lv1 = A*v1
     Lv2 = A*v2
+
     t = var('t')
-    p1 = parametric_plot( cos(t)*v1+sin(t)*v2, (t, 0, 2*pi), color='green',thickness=3)
-    p2 = parametric_plot( cos(t)*Lv1+sin(t)*Lv2, (t, 0, 2*pi), color='red',thickness=3)
 
-    p1 += plot(v1,color="green",width=3)
-    p1 += plot(v2,color="green",width=3)
-    p1 += text("$\\mathbf{v_2}$", (0.5,1.), color="black",fontsize=15)
-    p1 += text("$\\mathbf{v_1}$", (1.04,-0.54), color="black",fontsize=15)
+    # Lingkaran satuan pada domain
+    p1 = parametric_plot(
+        cos(t)*v1+sin(t)*v2,
+        (t, 0, 2*pi),
+        color='green',
+        thickness=3
+    )
 
-    p2 += plot(Lv1,color="red",width=3)
-    p2 += plot(Lv2,color="red",width=3)
-    p2 += text("$L(\\mathbf{v_1})$",(6.4,2.6),fontsize=13,color="black")
-    p2 += text("$L(\\mathbf{v_2})$",(5.4,-10),fontsize=13,color="black")
+    # Image lingkaran satuan berupa ellips
+    p2 = parametric_plot(
+        cos(t)*Lv1+sin(t)*Lv2,
+        (t, 0, 2*pi),
+        color='red',
+        thickness=3
+    )
 
-    graphics_array([[p1,p2]]).show(frame=False,figsize=3.8)
-    pretty_print(html(r"$\qquad\qquad\qquad\text{Gambar :}\ L(\mathbf{x})=A\mathbf{x}$"))
+    # Vektor basis orthonormal pada domain
+    p1 += arrow((0,0), (v1[0],v1[1]), color="green", width=3)
+    p1 += arrow((0,0), (v2[0],v2[1]), color="green", width=3)
+
+    p1 += text("$\\mathbf{v_2}$", (0.5,1.0), color="black", fontsize=15)
+    p1 += text("$\\mathbf{v_1}$", (1.04,-0.54), color="black", fontsize=15)
+
+    # Vektor semi-axis ellips pada codomain
+    p2 += arrow((0,0), (Lv1[0],Lv1[1]), color="red", width=3)
+    p2 += arrow((0,0), (Lv2[0],Lv2[1]), color="red", width=3)
+
+    p2 += text("$L(\\mathbf{v_1})$", (6.4,-3.0), fontsize=13, color="black")
+    p2 += text("$L(\\mathbf{v_2})$", (5.4,5.0), fontsize=13, color="black")
+
+    # Pengaturan tampilan kedua grafik
+    p1.set_aspect_ratio(1)
+    p2.set_aspect_ratio(1)
+
+    graphics_array([[p1,p2]]).show(
+        frame=False,
+        figsize=3.8
+    )
+
+    pretty_print(html(
+        r"$\qquad\qquad\qquad\text{Lingkaran satuan dan image-nya: }"
+        r"L(\mathbf{x})=A\mathbf{x}$"
+    ))
 </script>
 </div>
 
