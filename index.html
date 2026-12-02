@@ -47963,6 +47963,608 @@ def _():
 </div>
 </div>
 
+
+<div class="example-container">
+<div class="example-header" onclick="this.parentElement.classList.toggle('active')">
+<span id="Contoh674"><b>6.7.4. Real Problem II: Analisis Sensitivitas dan Ketahanan Model AI terhadap Gangguan Input</b></span>
+<span class="example-arrow">▼</span>
+</div>
+<div class="example-box">
+
+<p align="justify">
+Model AI, khususnya model pengenalan citra, sistem biometrik, dan klasifikasi otomatis, menerima data masukan yang dapat mengandung gangguan. Gangguan tersebut dapat berasal dari derau sensor, perubahan pencahayaan, kualitas gambar yang buruk, atau manipulasi masukan yang sengaja dirancang untuk memengaruhi prediksi model. Dalam konteks keamanan AI, gangguan yang dirancang untuk mengubah keluaran model sering dibahas sebagai <i>adversarial perturbations</i>.
+</p>
+
+<p align="justify">
+Persoalan matematis yang muncul adalah: seberapa besar perubahan pada keluaran model ketika masukan mengalami perubahan yang relatif kecil? Untuk memahami persoalan ini, kita tinjau terlebih dahulu satu lapisan transformasi linear
+\[
+L(\mathbf{x})=A\mathbf{x}.
+\]
+Jika masukan mengalami gangguan \(\boldsymbol{\delta}\), maka keluaran berubah sebesar
+\[
+\begin{aligned}
+L(\mathbf{x}+\boldsymbol{\delta})-L(\mathbf{x})
+&=A(\mathbf{x}+\boldsymbol{\delta})-A\mathbf{x}\\
+&=A\boldsymbol{\delta}.
+\end{aligned}
+\]
+Jadi, besar perubahan keluaran ditentukan oleh norma \(A\boldsymbol{\delta}\).
+</p>
+
+<p align="justify">
+Untuk mengukur penguatan maksimum suatu transformasi linear terhadap gangguan, digunakan norma operator
+\[
+\|A\|_2
+=
+\max_{\|\boldsymbol{\delta}\|_2=1}
+\|A\boldsymbol{\delta}\|_2.
+\]
+Norma operator tersebut sama dengan nilai singular terbesar dari \(A\):
+\[
+\boxed{\|A\|_2=\sigma_{\max}(A).}
+\]
+Dengan demikian, nilai singular terbesar memberikan batas penguatan maksimum gangguan dalam norma Euclidean.
+</p>
+
+<b>Langkah 1. Memodelkan transformasi linear.</b>
+
+<p align="justify">
+Misalkan suatu lapisan representasi pada sistem pengenalan citra didekati oleh transformasi linear dengan matriks
+\[
+A=
+\begin{bmatrix}
+6&2\\
+-7&6
+\end{bmatrix}.
+\]
+Matriks ini merupakan contoh ilustratif dua dimensi untuk memperlihatkan pengaruh arah gangguan terhadap keluaran transformasi. Matriks tersebut bukan parameter yang diambil dari model AI tertentu.
+</p>
+
+<b>Langkah 2. Menentukan arah gangguan yang paling diperkuat.</b>
+
+<p align="justify">
+Seperti pada pembahasan sebelumnya, kita hitung
+\[
+A'A=
+\begin{bmatrix}
+85&-30\\
+-30&40
+\end{bmatrix}.
+\]
+Nilai-eigen matriks tersebut adalah
+\[
+\lambda_1=100,\qquad\lambda_2=25.
+\]
+Vektor-vektor eigen orthonormal yang bersesuaian adalah
+\[
+\mathbf{v}_1=
+\frac{1}{\sqrt{5}}
+\begin{bmatrix}2\\-1\end{bmatrix},
+\qquad
+\mathbf{v}_2=
+\frac{1}{\sqrt{5}}
+\begin{bmatrix}1\\2\end{bmatrix}.
+\]
+Karena nilai singular merupakan akar kuadrat nilai-eigen \(A'A\), diperoleh
+\[
+\boxed{\sigma_1=10,\qquad\sigma_2=5.}
+\]
+</p>
+
+<p align="justify">
+Artinya, arah \(\mathbf{v}_1\) merupakan arah gangguan yang paling diperkuat oleh transformasi, sedangkan arah \(\mathbf{v}_2\) mengalami penguatan yang lebih kecil. Hal ini dapat dibuktikan dengan menghitung image kedua vektor tersebut:
+\[
+A\mathbf{v}_1=
+\begin{bmatrix}
+2\sqrt{5}\\
+-4\sqrt{5}
+\end{bmatrix},
+\qquad
+A\mathbf{v}_2=
+\begin{bmatrix}
+2\sqrt{5}\\
+\sqrt{5}
+\end{bmatrix}.
+\]
+Keduanya saling orthogonal dan memenuhi
+\[
+\|A\mathbf{v}_1\|_2=10,\qquad
+\|A\mathbf{v}_2\|_2=5.
+\]
+</p>
+
+<b>Langkah 3. Mengukur pengaruh gangguan terhadap keluaran.</b>
+
+<p align="justify">
+Misalkan besar gangguan pada masukan adalah \(\varepsilon>0\). Jika gangguan mempunyai arah \(\mathbf{v}_1\), maka
+\[
+\boldsymbol{\delta}_1=\varepsilon\mathbf{v}_1.
+\]
+Karena \(\|\mathbf{v}_1\|_2=1\), besar gangguan masukan adalah
+\[
+\|\boldsymbol{\delta}_1\|_2=\varepsilon.
+\]
+Namun, perubahan keluarannya adalah
+\[
+\begin{aligned}
+\|A\boldsymbol{\delta}_1\|_2
+&=\|\varepsilon A\mathbf{v}_1\|_2\\
+&=10\varepsilon.
+\end{aligned}
+\]
+Sebaliknya, untuk gangguan dengan arah \(\mathbf{v}_2\),
+\[
+\boldsymbol{\delta}_2=\varepsilon\mathbf{v}_2,
+\]
+diperoleh
+\[
+\|A\boldsymbol{\delta}_2\|_2=5\varepsilon.
+\]
+Jadi, meskipun kedua gangguan mempunyai besar yang sama, pengaruhnya terhadap keluaran dapat berbeda karena arah gangguannya berbeda.
+</p>
+
+<b>Langkah 4. Menentukan batas penguatan gangguan.</b>
+
+<p align="justify">
+Untuk setiap gangguan \(\boldsymbol{\delta}\), berlaku
+\[
+\boxed{
+\|A\boldsymbol{\delta}\|_2
+\leq 10\|\boldsymbol{\delta}\|_2.
+}
+\]
+Konstanta \(10\) merupakan norma operator matriks \(A\), atau nilai singular terbesarnya. Batas tersebut dicapai ketika gangguan berada pada arah \(\mathbf{v}_1\).
+</p>
+
+<p align="justify">
+Secara geometris, hasil ini sama dengan pembahasan image lingkaran satuan. Lingkaran satuan pada ruang masukan ditransformasikan menjadi ellips pada ruang keluaran dengan semi-axis \(10\) dan \(5\). Arah \(\mathbf{v}_1\) menghasilkan semi-axis yang lebih panjang, sedangkan arah \(\mathbf{v}_2\) menghasilkan semi-axis yang lebih pendek. Dengan kata lain, ellips memperlihatkan secara geometris arah dan besarnya penguatan gangguan.
+</p>
+
+<b>Langkah 5. Interpretasi dalam ketahanan model AI.</b>
+
+<p align="justify">
+Pada sistem AI yang sesungguhnya, suatu model umumnya terdiri atas beberapa lapisan linear dan fungsi aktivasi non-linear. Di sekitar suatu masukan, perubahan keluaran dapat dipelajari melalui matriks Jacobian
+\[
+J_f(\mathbf{x})
+=
+\left[
+\frac{\partial f_i}{\partial x_j}
+\right].
+\]
+Untuk gangguan kecil, pendekatan orde pertama memberikan
+\[
+f(\mathbf{x}+\boldsymbol{\delta})-f(\mathbf{x})
+\approx
+J_f(\mathbf{x})\boldsymbol{\delta}.
+\]
+Oleh karena itu, nilai singular terbesar Jacobian lokal dapat digunakan untuk mengukur sensitivitas lokal model terhadap perubahan masukan.
+</p>
+
+<p align="justify">
+Jika norma operator Jacobian besar, terdapat arah gangguan tertentu yang dapat menghasilkan perubahan keluaran relatif besar. Akan tetapi, sensitivitas yang besar tidak dengan sendirinya membuktikan bahwa prediksi model pasti berubah. Perubahan prediksi juga bergantung pada struktur klasifikasi, jarak keluaran terhadap batas keputusan (<i>decision boundary</i>), serta karakteristik fungsi non-linear model.
+</p>
+
+<p align="justify">
+Dengan demikian, analisis nilai singular dan norma operator dapat menjadi salah satu perangkat matematis untuk mempelajari kestabilan model, merancang regularisasi, dan mengevaluasi ketahanan model terhadap gangguan. Analisis satu lapisan seperti contoh ini merupakan penyederhanaan; jaminan ketahanan untuk keseluruhan model harus memperhitungkan komposisi seluruh lapisan dan fungsi aktivasinya.
+</p>
+
+<b>Kesimpulan.</b>
+
+<p align="justify">
+Contoh ini menunjukkan bahwa nilai-eigen matriks \(A'A\) dan nilai singular matriks \(A\) tidak hanya mempunyai arti geometris, tetapi juga dapat digunakan untuk menganalisis sensitivitas sistem AI. Vektor singular kanan menentukan arah gangguan pada ruang masukan, sedangkan nilai singular menentukan seberapa besar gangguan tersebut diperkuat oleh transformasi.
+</p>
+
+<p align="justify">
+Dalam konteks AI yang aman dan andal, pemahaman terhadap arah dan besarnya penguatan gangguan merupakan salah satu dasar untuk mengembangkan model yang lebih stabil. Namun, pengendalian nilai singular satu lapisan saja belum cukup untuk menjamin ketahanan seluruh jaringan saraf.
+</p>
+
+<b>Visualisasi.</b>
+
+<p align="justify">
+Gambar berikut memperlihatkan lingkaran satuan sebagai kumpulan gangguan dengan besar yang sama pada ruang masukan dan image-nya berupa ellips pada ruang keluaran. Arah \(\mathbf{v}_1\) merupakan arah penguatan maksimum, sedangkan arah \(\mathbf{v}_2\) merupakan arah penguatan yang lebih kecil.
+</p>
+
+<script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+<script>
+sagecell.makeSagecell({
+    inputLocation: "#GbRobustAI",
+    template: sagecell.templates.minimal,
+    evalButtonText: "Gambar",
+    languages: ['sage','python']
+});
+</script>
+
+<div id="GbRobustAI">
+<script type="text/x-sage">
+@interact
+def _():
+    A = matrix(RDF, [[6,2],[-7,6]])
+    v1 = vector(RDF, [2/sqrt(5),-1/sqrt(5)])
+    v2 = vector(RDF, [1/sqrt(5),2/sqrt(5)])
+
+    Lv1 = A*v1
+    Lv2 = A*v2
+
+    t = var('t')
+
+    # Lingkaran satuan: semua gangguan dengan norma satu
+    p1 = parametric_plot(
+        (cos(t),sin(t)), (t,0,2*pi),
+        color='green', thickness=3
+    )
+
+    # Image lingkaran satuan: ellips
+    p2 = parametric_plot(
+        (10*cos(t)/sqrt(5)+5*sin(t)*2/sqrt(5),
+         -10*cos(t)*2/sqrt(5)+5*sin(t)/sqrt(5)),
+        (t,0,2*pi), color='red', thickness=3
+    )
+
+    # Arah singular kanan pada ruang masukan
+    p1 += arrow((0,0),(v1[0],v1[1]),color='blue',width=3)
+    p1 += arrow((0,0),(v2[0],v2[1]),color='orange',width=3)
+    p1 += text("$\\mathbf{v_1}$",(0.55,-0.45),fontsize=13)
+    p1 += text("$\\mathbf{v_2}$",(0.25,0.85),fontsize=13)
+
+    # Image arah singular: semi-axis ellips
+    p2 += arrow((0,0),(Lv1[0],Lv1[1]),color='blue',width=3)
+    p2 += arrow((0,0),(Lv2[0],Lv2[1]),color='orange',width=3)
+    p2 += text("$A\\mathbf{v_1}$",(4.0,-5.0),fontsize=13)
+    p2 += text("$A\\mathbf{v_2}$",(5.0,2.0),fontsize=13)
+
+    p1.set_aspect_ratio(1)
+    p2.set_aspect_ratio(1)
+
+    graphics_array([[p1,p2]]).show(
+        frame=False, figsize=4
+    )
+
+    pretty_print(html(
+        r"$\text{Lingkaran satuan dan image-nya: }"
+        r"L(\mathbf{x})=A\mathbf{x}$"
+    ))
+</script>
+</div>
+
+</div>
+</div>
+
+
+<div class="example-container">
+<div class="example-header" onclick="this.parentElement.classList.toggle('active')">
+<span id="Contoh675"><b>6.7.5. Real Problem III: Optimasi Alokasi Lahan Koperasi Petani dengan Bentuk Kuadrat</b></span>
+<span class="example-arrow">▼</span>
+</div>
+<div class="example-box">
+
+<p align="justify">
+Sebuah koperasi petani memiliki $50$ hektar lahan bersama. Koperasi dapat menanam padi $(x_1)$, jagung $(x_2)$, kedelai $(x_3)$, dan cabai $(x_4)$. Jika hanya memaksimalkan keuntungan harapan, solusinya akan ekstrem: menanam sebanyak mungkin komoditas yang paling menguntungkan. Padahal cabai paling menguntungkan tetapi juga paling fluktuatif harganya, paling boros air, dan paling boros modal.
+</p>
+
+<p align="justify">
+Oleh karena itu, koperasi memaksimalkan keuntungan yang telah dikoreksi risiko. Risiko diukur dengan varians, dan varians dari kombinasi empat komoditas adalah bentuk kuadrat.
+</p>
+
+<b>Langkah 1. Merumuskan fungsi tujuan kuadratik.</b>
+
+<p align="justify">
+Modelnya adalah
+\[
+\min_{x\in\mathbb{R}^4}\quad \frac{\lambda}{2}x^T\Sigma x-\mu^T x,
+\]
+dengan
+\[
+x=\begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix},\qquad
+\mu=\begin{bmatrix}18{,}5\\15{,}2\\21{,}0\\28{,}4\end{bmatrix}\text{ juta Rp/ha},
+\]
+\[
+\Sigma=
+\begin{bmatrix}
+9{,}2 & 3{,}1 & 1{,}8 & -1{,}2\\
+3{,}1 & 12{,}5 & 4{,}0 & 2{,}5\\
+1{,}8 & 4{,}0 & 16{,}8 & 5{,}6\\
+-1{,}2 & 2{,}5 & 5{,}6 & 34{,}0
+\end{bmatrix}.
+\]
+</p>
+
+<p align="justify">
+Bentuk kuadratnya adalah
+\[
+Q(x)=x^T\Sigma x=\sum_{i=1}^{4}\sum_{j=1}^{4}\Sigma_{ij}x_ix_j.
+\]
+Suku diagonal $\Sigma_{ii}x_i^2$ adalah risiko sendiri tiap komoditas. Suku silang $2\Sigma_{ij}x_ix_j$ adalah risiko bersama. Misalnya $\Sigma_{12}=3{,}1>0$ berarti padi dan jagung sama-sama rentan kekeringan, sehingga risikonya saling memperkuat. Sebaliknya $\Sigma_{14}=-1{,}2<0$ berarti padi dan cabai cenderung saling melindungi. Efek diversifikasi ini tidak dapat ditangkap oleh model linear.
+</p>
+
+<p align="justify">
+Nilai-eigen $\Sigma$ adalah $7{,}13;\ 10{,}83;\ 18{,}34;\ 36{,}20$, semuanya positif. Jadi $\Sigma$ definit positif, fungsi tujuan konveks, dan optimumnya unik.
+</p>
+
+<b>Langkah 2. Merumuskan kendala nyata.</b>
+
+<p align="justify">
+Kendalanya adalah
+\[
+\begin{aligned}
+x_1+x_2+x_3+x_4 &= 50 &&\text{(total lahan)}\\
+180x_1+120x_2+140x_3+260x_4 &\le 7500 &&\text{(air, ribu m}^3\text{)}\\
+110x_1+85x_2+95x_3+210x_4 &\le 6200 &&\text{(tenaga kerja, HOK)}\\
+12x_1+9x_2+11x_3+22x_4 &\le 850 &&\text{(modal, juta Rp)}\\
+x_1 &\ge 15 &&\text{(ketahanan pangan)}\\
+x_4 &\le 12 &&\text{(daya serap pasar cabai)}\\
+x_1,x_2,x_3,x_4 &\ge 0.
+\end{aligned}
+\]
+</p>
+
+<b>Langkah 3. Menyelesaikan kasus dasar $\lambda=0{,}85$.</b>
+
+<p align="justify">
+Solusi optimumnya adalah
+\[
+\boxed{x^*=\begin{bmatrix}18{,}38\\18{,}55\\11{,}93\\1{,}13\end{bmatrix}\text{ ha}.}
+\]
+Keuntungan harapan $=\mu^Tx^*=904{,}8$ juta Rp, standar deviasi $=\sqrt{(x^*)^T\Sigma x^*}=121{,}4$ juta Rp. Pemakaian air tepat $7.500$ ribu m$^3$, sehingga kendala air aktif. Pemakaian tenaga kerja $4.970$ HOK dan modal $543{,}7$ juta Rp, keduanya belum mentok.
+</p>
+
+<p align="justify">
+Hasil yang paling penting: cabai hanya mendapat $1{,}13$ ha meskipun $\mu_4=28{,}4$ adalah yang tertinggi. Model kuadratik melihat varians cabai yang sangat besar ($34{,}0$), kebutuhan airnya yang besar, dan kovariansnya dengan kedelai yang positif besar ($5{,}6$).
+</p>
+
+<b>Kesimpulan.</b>
+
+<p align="justify">
+Bentuk kuadrat $x^T\Sigma x$ bukan sekadar tambahan matematis. Ia mengubah jawaban dari solusi ekstrem yang rapuh menjadi portofolio lahan yang seimbang dan dapat dipertahankan ketika harga bergejolak.
+</p>
+
+</div>
+</div>
+
+<div class="example-container">
+<div class="example-header" onclick="this.parentElement.classList.toggle('active')">
+<span id="Contoh676"><b>6.7.6. Real Problem IV: Analisis Sensitivitas terhadap Aversi Risiko $\lambda$</b></span>
+<span class="example-arrow">▼</span>
+</div>
+<div class="example-box">
+
+<p align="justify">
+Parameter $\lambda$ menyatakan seberapa takut koperasi terhadap risiko. Nilai $\lambda=0$ berarti koperasi hanya peduli keuntungan. Nilai $\lambda$ besar berarti koperasi sangat menghindari fluktuasi. Pertanyaan praktisnya: apakah keputusan lahan berubah drastis jika sikap koperasi terhadap risiko berubah?
+</p>
+
+<b>Langkah 1. Menyelesaikan model untuk beberapa nilai $\lambda$.</b>
+
+<p align="justify">
+Dengan kendala yang sama seperti Contoh 6.7.5, diperoleh:
+</p>
+
+<p align="justify">
+\[
+\begin{array}{|c|c|c|c|}
+\hline
+\lambda & x^* \text{ (ha)} & \text{Keuntungan harapan} & \text{Std. deviasi} \\
+\hline
+0 & (15{,}00;\ 5{,}00;\ 30{,}00;\ 0) & 983{,}5 & 144{,}2 \\
+0{,}2 & (17{,}68;\ 18{,}15;\ 12{,}87;\ 1{,}30) & 910{,}1 & 121{,}5 \\
+0{,}85 & (18{,}38;\ 18{,}55;\ 11{,}93;\ 1{,}13) & 904{,}8 & 121{,}4 \\
+2{,}0 & (18{,}51;\ 18{,}63;\ 11{,}77;\ 1{,}10) & 903{,}9 & 121{,}4 \\
+5{,}0 & (18{,}56;\ 18{,}66;\ 11{,}69;\ 1{,}09) & 903{,}4 & 121{,}4 \\
+\hline
+\end{array}
+\]
+Satuan keuntungan dan standar deviasi adalah juta Rp per musim.
+</p>
+
+<b>Langkah 2. Membaca lompatan dari $\lambda=0$ ke $\lambda=0{,}2$.</b>
+
+<p align="justify">
+Pada $\lambda=0$, model menjadi program linear. Solusinya menumpuk pada kedelai ($30$ ha) dan tidak menanam cabai sama sekali. Keuntungan harapannya paling tinggi ($983{,}5$), tetapi risikonya juga paling tinggi ($144{,}2$). Begitu risiko diberi bobot kecil saja ($\lambda=0{,}2$), kedelai langsung turun dari $30$ ha menjadi $12{,}87$ ha, sedangkan jagung naik dari $5$ ha menjadi $18{,}15$ ha. Koperasi mengorbankan sekitar $73{,}4$ juta Rp keuntungan harapan untuk menurunkan standar deviasi sebesar $22{,}7$ juta Rp.
+</p>
+
+<b>Langkah 3. Membaca kestabilan untuk $\lambda\ge 0{,}2$.</b>
+
+<p align="justify">
+Untuk $\lambda=0{,}2$ sampai $\lambda=5{,}0$, solusinya hampir tidak berubah. Padi stabil di sekitar $18$ ha, jagung di sekitar $18$ ha, kedelai di sekitar $12$ ha, dan cabai di sekitar $1$ ha. Hal ini terjadi karena kendala air sudah aktif: $180x_1+120x_2+140x_3+260x_4=7500$. Sekali kendala air mengikat, ruang gerak untuk mengubah komposisi menjadi sangat sempit, sehingga perubahan $\lambda$ tidak lagi mengubah keputusan secara material.
+</p>
+
+<b>Kesimpulan.</b>
+
+<p align="justify">
+Keputusan koperasi bersifat robust terhadap sikap risiko, kecuali pada kasus ekstrem $\lambda=0$. Pesan praktisnya: selama koperasi mengakui risiko sekecil apa pun, rekomendasi lahannya stabil. Perdebatan internal koperasi tidak perlu berkutat pada nilai $\lambda$ yang tepat, cukup pada apakah risiko diakui atau tidak.
+</p>
+
+<b>Visualisasi.</b>
+
+<p align="justify">
+Gambar berikut memperlihatkan kurva trade-off keuntungan harapan terhadap risiko untuk berbagai $\lambda$. Titik $\lambda=0$ berada paling kanan atas: untung besar, risiko besar. Titik-titik $\lambda>0$ mengumpul di daerah yang lebih stabil.
+</p>
+
+<script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+<script>
+sagecell.makeSagecell({
+    inputLocation: "#GbFrontier",
+    template: sagecell.templates.minimal,
+    evalButtonText: "Gambar",
+    languages: ['sage','python']
+});
+</script>
+
+<div id="GbFrontier">
+<script type="text/x-sage">
+@interact
+def _():
+    # (std deviasi, keuntungan harapan) dalam juta Rp
+    pts = [(144.2, 983.5), (121.5, 910.1), (121.4, 904.8), (121.4, 903.9), (121.4, 903.4)]
+    labels = ["lambda=0\n(rakus, tanpa risiko)",
+              "lambda=0.2\n(mulai peduli risiko)",
+              "lambda=0.85\n(kasus dasar)",
+              "lambda=2\n(sangat hati-hati)",
+              "lambda=5\n(ekstrem hati-hati)"]
+
+    # Offset label: supaya titik yang menumpuk tidak saling menimpa
+    # Format: (dx, dy) dari titiknya
+    offsets = [(6, 14), (6, 10), (-32, 14), (8, -18), (-38, -20)]
+
+    p = list_plot(pts, color='blue', size=70, axes_labels=['Std. deviasi / risiko (juta Rp)', 'Keuntungan harapan (juta Rp)'])
+
+    # Garis bantu trade-off: dari titik berisiko ke titik stabil
+    p += line([(144.2, 983.5), (121.5, 910.1)], color='gray', linestyle='--', thickness=1)
+    p += line([(121.5, 910.1), (121.4, 903.4)], color='gray', linestyle='--', thickness=1)
+
+    # Titik + panah + label
+    for (x, y), lab, (dx, dy) in zip(pts, labels, offsets):
+        p += point((x, y), color='red', size=80)
+        p += arrow((x, y), (x + dx, y + dy), color='black', width=1, arrowsize=3)
+        p += text(lab, (x + dx, y + dy), fontsize=10, horizontal_alignment='center')
+
+    # Judul dan penjelasan di dalam gambar
+    p += text("Semakin ke kanan = semakin berisiko", (133, 885), fontsize=10, color='darkgray')
+    p += text("Semakin ke atas = semakin untung", (133, 995), fontsize=10, color='darkgray')
+
+    p.show(figsize=7, xmin=105, xmax=160, ymin=875, ymax=1010, gridlines=True, frame=True)
+</script>
+</div>
+
+</div>
+</div>
+
+<div class="example-container">
+<div class="example-header" onclick="this.parentElement.classList.toggle('active')">
+<span id="Contoh677"><b>6.7.7. Real Problem V: Kekeringan dan Ketidaklayakan Model — Ketika Air Tidak Cukup</b></span>
+<span class="example-arrow">▼</span>
+</div>
+<div class="example-box">
+
+<p align="justify">
+Pada musim kemarau, jatah air irigasi dapat turun dari $7.500$ menjadi jauh lebih kecil. Koperasi sering bertanya: apakah kita tetap bisa menggarap seluruh $50$ ha dengan komposisi yang sedikit diubah? Bentuk kuadrat tidak menjawab pertanyaan ini sendirian; kendala linearlah yang menentukan apakah masalah masih layak (feasible).
+</p>
+
+<b>Langkah 1. Menghitung kebutuhan air minimum yang tidak dapat dihindari.</b>
+
+<p align="justify">
+Kebutuhan air per hektar paling kecil adalah jagung ($120$), tetapi koperasi wajib menanam minimal $15$ ha padi ($180$ per ha). Jadi, kebutuhan air minimum untuk $50$ ha adalah
+\[
+\begin{aligned}
+\text{Air}_{\min} &= 180(15)+120(50-15)\\
+&=2700+4200\\
+&=6900 \text{ ribu m}^3.
+\end{aligned}
+\]
+Perhitungan ini mengasumsikan $35$ ha sisanya semuanya jagung, komoditas paling hemat air. Komposisi lain apa pun akan membutuhkan air lebih banyak.
+</p>
+
+<b>Langkah 2. Membandingkan ketersediaan air dengan kebutuhan minimum.</b>
+
+<p align="justify">
+Jika jatah air turun menjadi $6.000$ ribu m$^3$, maka
+\[
+6000 < 6900 = \text{Air}_{\min}.
+\]
+Tidak ada vektor $x$ yang memenuhi semua kendala sekaligus. Model menjadi <i>infeasible</i>. Ini bukan kegagalan matematika, melainkan informasi penting: janji menggarap $50$ ha + wajib $15$ ha padi + jatah air $6.000$ tidak dapat dipenuhi bersamaan.
+</p>
+
+<b>Langkah 3. Membandingkan dengan musim air melimpah.</b>
+
+<p align="justify">
+Jika jatah air naik menjadi $9.000$ ribu m$^3$, solusinya berubah menjadi
+\[
+\boxed{x^*=(24{,}18;\ 10{,}65;\ 8{,}43;\ 6{,}75)\text{ ha}.}
+\]
+Keuntungan harapan naik menjadi $977{,}7$ juta Rp dan standar deviasi justru turun menjadi $114{,}8$ juta Rp. Pemakaian air aktual hanya $8.564$ ribu m$^3$, sehingga kendala air tidak lagi aktif. Ketika air melimpah, koperasi berani menambah cabai dari $1{,}13$ ha menjadi $6{,}75$ ha dan menambah padi menjadi $24{,}18$ ha, karena keduanya tidak lagi dibatasi air.
+</p>
+
+<b>Langkah 4. Pilihan kebijakan ketika model infeasible.</b>
+
+<p align="justify">
+Ketika air hanya $6.000$, koperasi harus melonggarkan salah satu tuntutan, misalnya:
+</p>
+
+<p align="justify">
+(i) menggarap lahan kurang dari $50$ ha dan membiarkan sebagian lahan bera; (ii) menurunkan kewajiban padi minimum di bawah $15$ ha; atau (iii) menambah sumber air, misalnya pompanisasi, yang berarti menambah kendala biaya baru. Tanpa melonggarkan salah satu dari ketiganya, tidak ada solusi, betapa pun canggihnya algoritma optimasi yang dipakai.
+</p>
+
+<b>Kesimpulan.</b>
+
+<p align="justify">
+Analisis kekeringan menunjukkan fungsi kedua dari model optimasi: bukan hanya mencari $x^*$ terbaik, tetapi juga menguji apakah janji-janji kebijakan saling bertabrakan. Ketidaklayakan adalah sinyal dini agar koperasi mengubah target sebelum musim tanam dimulai, bukan setelah gagal panen.
+</p>
+
+</div>
+</div>
+
+<div class="example-container">
+<div class="example-header" onclick="this.parentElement.classList.toggle('active')">
+<span id="Contoh678"><b>6.7.8. Real Problem VI: Guncangan Harga Cabai dan Kewajiban Ketahanan Pangan</b></span>
+<span class="example-arrow">▼</span>
+</div>
+<div class="example-box">
+
+<p align="justify">
+Dua guncangan sering terjadi bersamaan: harga cabai jatuh dan pemerintah desa menaikkan target padi minimum. Kasus ini menguji 
+apakah rekomendasi model kuadratik mudah goyah oleh perubahan harga satu komoditas, dan berapa biaya dari kewajiban ketahanan pangan.
+</p>
+
+<b>Langkah 1. Guncangan harga cabai: $\mu_4$ turun dari $28{,}4$ menjadi $10{,}0$.</b>
+
+<p align="justify">
+Jika keuntungan harapan cabai jatuh dari $28{,}4$ menjadi $10{,}0$ juta Rp/ha, dengan $\lambda=0{,}85$ dan kendala tetap, solusinya menjadi
+\[
+x^*=(18{,}88;\ 18{,}22;\ 11{,}99;\ 0{,}91)\text{ ha}.
+\]
+Perubahan ini sangat kecil: cabai hanya turun dari $1{,}13$ ha menjadi $0{,}91$ ha. Keuntungan harapan turun dari $904{,}8$ menjadi 
+$887{,}1$ juta Rp, sedangkan standar deviasi hampir tetap $121{,}4$ juta Rp.
+</p>
+
+<p align="justify">
+Artinya, keputusan koperasi tidak bergantung pada ramalan harga cabai yang tepat. Karena porsi cabai dalam solusi sudah kecil, kesalahan 
+meramal harga cabai tidak merusak keseluruhan rencana. Inilah manfaat lain dari diversifikasi kuadratik: model menjadi tidak sensitif terhadap 
+satu parameter yang paling sulit diramal.
+</p>
+
+<b>Langkah 2. Kewajiban padi minimum naik dari $15$ ha menjadi $25$ ha.</b>
+
+<p align="justify">
+Jika $x_1\ge 25$ diberlakukan, solusinya berubah drastis menjadi
+\[
+\boxed{x^*=(25{,}00;\ 25{,}00;\ 0;\ 0)\text{ ha}.}
+\]
+Kedelai dan cabai hilang sama sekali. Keuntungan harapan turun dari $904{,}8$ menjadi $842{,}5$ juta Rp, sedangkan standar deviasi naik 
+dari $121{,}4$ menjadi $132{,}1$ juta Rp. Pemakaian air tetap mentok di $7.500$ ribu m$^3$:
+\[
+180(25)+120(25)=7500.
+\]
+</p>
+
+<p align="justify">
+Kewajiban padi yang lebih ketat merugikan koperasi dua kali: keuntungan turun dan risiko naik. Diversifikasi hilang karena lahan dipaksa 
+masuk ke dua komoditas yang kovariansnya positif ($\Sigma_{12}=3{,}1$).
+</p>
+
+<b>Langkah 3. Menghitung biaya ketahanan pangan.</b>
+
+<p align="justify">
+Biaya dari menaikkan target padi dari $15$ ha menjadi $25$ ha adalah
+\[
+904{,}8-842{,}5=62{,}3\text{ juta Rp per musim},
+\]
+ditambah kenaikan risiko sebesar $132{,}1-121{,}4=10{,}7$ juta Rp dalam standar deviasi. Angka ini dapat dipakai sebagai dasar negosiasi: 
+jika desa menginginkan target padi $25$ ha, maka desa atau pemerintah perlu menanggung kompensasi sekitar $62{,}3$ juta Rp per musim, atau 
+memberikan subsidi air dan modal, agar koperasi tidak menanggung seluruh biayanya sendiri.
+</p>
+
+<b>Kesimpulan.</b>
+
+<p align="justify">
+Keempat kasus ini bersama-sama menunjukkan tiga peran bentuk kuadrat dalam masalah nyata: (i) pada kasus dasar, ia menghasilkan portofolio yang seimbang; 
+(ii) pada analisis sensitivitas $\lambda$, ia menunjukkan keputusan yang robust; (iii) pada kekeringan, kendala menunjukkan batas kelayakan kebijakan; dan 
+(iv) pada guncangan harga dan target padi, ia mengukur biaya kebijakan secara kuantitatif. Tanpa suku kuadrat $x^T\Sigma x$, tidak satu pun dari empat wawasan 
+ini dapat diperoleh dari model linear biasa.
+</p>
+
+</div>
+</div>
+
+
+
 <br>
 <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
 <script>
@@ -47997,6 +48599,7 @@ def _():
 
 </div>
 </div>
+
 
 
 <!--BatasSubsection: Dekomposisi QR-->
